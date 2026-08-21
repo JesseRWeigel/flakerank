@@ -1,0 +1,360 @@
+{
+  "schema": "flakerank/report@1",
+  "options": {
+    "z": 1.96,
+    "minRunsForBroken": 3,
+    "quarantineThreshold": 0.2,
+    "minCoverage": 0.5
+  },
+  "runs": {
+    "total": 7,
+    "usable": 6,
+    "ids": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "usableIds": [
+      "1",
+      "2",
+      "3",
+      "5",
+      "6",
+      "7"
+    ]
+  },
+  "unreliable": false,
+  "unreliableReason": "",
+  "suspectRuns": [
+    {
+      "runId": "4",
+      "reasons": [
+        "7 of 7 tests failed (100.0%), against a median of 42.9% across the other 6 runs"
+      ]
+    }
+  ],
+  "runStats": [
+    {
+      "runId": "1",
+      "passed": 5,
+      "failed": 3,
+      "n": 8,
+      "failRate": 0.375
+    },
+    {
+      "runId": "2",
+      "passed": 3,
+      "failed": 4,
+      "n": 7,
+      "failRate": 0.5714285714285714
+    },
+    {
+      "runId": "3",
+      "passed": 5,
+      "failed": 2,
+      "n": 7,
+      "failRate": 0.2857142857142857
+    },
+    {
+      "runId": "4",
+      "passed": 0,
+      "failed": 7,
+      "n": 7,
+      "failRate": 1
+    },
+    {
+      "runId": "5",
+      "passed": 4,
+      "failed": 3,
+      "n": 7,
+      "failRate": 0.42857142857142855
+    },
+    {
+      "runId": "6",
+      "passed": 4,
+      "failed": 3,
+      "n": 7,
+      "failRate": 0.42857142857142855
+    },
+    {
+      "runId": "7",
+      "passed": 4,
+      "failed": 3,
+      "n": 7,
+      "failRate": 0.42857142857142855
+    }
+  ],
+  "moduleErrorRuns": [],
+  "renameCandidates": [
+    {
+      "file": "t/api.test.js",
+      "disappeared": "applies the coupon",
+      "lastSeenRun": "3",
+      "appeared": "applies the coupon code",
+      "appearedAtRun": "5",
+      "similarity": 0.8717948717948718
+    }
+  ],
+  "ranking": [
+    {
+      "file": "t/api.test.js",
+      "name": "api > handles a 500 from upstream",
+      "bucket": "flaky",
+      "score": 0.4364905634363539,
+      "wilsonLow": 0.4364905634363539,
+      "wilsonHigh": 0.9699474141282698,
+      "failures": 5,
+      "passes": 1,
+      "skips": 0,
+      "observations": 6,
+      "failureRate": 0.8333333333333334,
+      "runsSeen": 6,
+      "coverage": 1,
+      "presentInLastRun": true,
+      "duplicated": false,
+      "distinctErrors": 1,
+      "topError": "upstream returned 500, retry budget exhausted",
+      "quarantine": {
+        "eligible": true,
+        "blockedBy": []
+      }
+    },
+    {
+      "file": "t/checkout.test.js",
+      "name": "checkout > retries the payment webhook",
+      "bucket": "flaky",
+      "score": 0.29998832134152875,
+      "wilsonLow": 0.29998832134152875,
+      "wilsonHigh": 0.9032306674407832,
+      "failures": 4,
+      "passes": 2,
+      "skips": 0,
+      "observations": 6,
+      "failureRate": 0.6666666666666666,
+      "runsSeen": 6,
+      "coverage": 1,
+      "presentInLastRun": true,
+      "duplicated": false,
+      "distinctErrors": 1,
+      "topError": "payment webhook timed out after 2000ms",
+      "quarantine": {
+        "eligible": true,
+        "blockedBy": []
+      }
+    },
+    {
+      "file": "t/api.test.js",
+      "name": "applies the coupon",
+      "bucket": "flaky",
+      "score": 0.061490315276160445,
+      "wilsonLow": 0.061490315276160445,
+      "wilsonHigh": 0.7923450448735121,
+      "failures": 1,
+      "passes": 2,
+      "skips": 0,
+      "observations": 3,
+      "failureRate": 0.3333333333333333,
+      "runsSeen": 3,
+      "coverage": 0.5,
+      "presentInLastRun": false,
+      "duplicated": false,
+      "distinctErrors": 1,
+      "topError": "coupon service returned a stale total",
+      "quarantine": {
+        "eligible": false,
+        "blockedBy": [
+          "score 0.0615 is below the threshold 0.2",
+          "not present in the most recent usable run",
+          "looks like it was renamed rather than deleted"
+        ]
+      }
+    },
+    {
+      "file": "t/checkout.test.js",
+      "name": "checkout > formats currency",
+      "bucket": "flaky",
+      "score": 0.030052585871730264,
+      "wilsonLow": 0.030052585871730264,
+      "wilsonHigh": 0.5635094365636462,
+      "failures": 1,
+      "passes": 5,
+      "skips": 0,
+      "observations": 6,
+      "failureRate": 0.16666666666666666,
+      "runsSeen": 6,
+      "coverage": 1,
+      "presentInLastRun": true,
+      "duplicated": false,
+      "distinctErrors": 1,
+      "topError": "locale data was not loaded yet",
+      "quarantine": {
+        "eligible": false,
+        "blockedBy": [
+          "score 0.0301 is below the threshold 0.2"
+        ]
+      }
+    },
+    {
+      "file": "t/api.test.js",
+      "name": "api > parses the v2 receipt",
+      "bucket": "broken",
+      "score": 0,
+      "wilsonLow": 0.6096569663469356,
+      "wilsonHigh": 1,
+      "failures": 6,
+      "passes": 0,
+      "skips": 0,
+      "observations": 6,
+      "failureRate": 1,
+      "runsSeen": 6,
+      "coverage": 1,
+      "presentInLastRun": true,
+      "duplicated": false,
+      "distinctErrors": 1,
+      "topError": "cannot read properties of undefined (reading 'lineItems')",
+      "quarantine": {
+        "eligible": false,
+        "blockedBy": [
+          "bucket is broken, not flaky",
+          "score 0.0000 is below the threshold 0.2"
+        ]
+      }
+    },
+    {
+      "file": "t/api.test.js",
+      "name": "parses the v1 receipt",
+      "bucket": "insufficient",
+      "score": 0,
+      "wilsonLow": 0.2065432914738929,
+      "wilsonHigh": 1,
+      "failures": 1,
+      "passes": 0,
+      "skips": 0,
+      "observations": 1,
+      "failureRate": 1,
+      "runsSeen": 1,
+      "coverage": 0.16666666666666666,
+      "presentInLastRun": false,
+      "duplicated": false,
+      "distinctErrors": 1,
+      "topError": "v1 receipts are no longer supported",
+      "quarantine": {
+        "eligible": false,
+        "blockedBy": [
+          "bucket is insufficient, not flaky",
+          "score 0.0000 is below the threshold 0.2",
+          "seen in only 1 of the usable runs",
+          "not present in the most recent usable run"
+        ]
+      }
+    },
+    {
+      "file": "t/api.test.js",
+      "name": "api > sorts results by relevance",
+      "bucket": "no_evidence",
+      "score": 0,
+      "wilsonLow": 0,
+      "wilsonHigh": 1,
+      "failures": 0,
+      "passes": 0,
+      "skips": 6,
+      "observations": 0,
+      "failureRate": 0,
+      "runsSeen": 6,
+      "coverage": 1,
+      "presentInLastRun": true,
+      "duplicated": false,
+      "distinctErrors": 0,
+      "topError": "",
+      "quarantine": {
+        "eligible": false,
+        "blockedBy": [
+          "bucket is no_evidence, not flaky",
+          "score 0.0000 is below the threshold 0.2"
+        ]
+      }
+    },
+    {
+      "file": "t/api.test.js",
+      "name": "api > sums line items",
+      "bucket": "stable",
+      "score": 0,
+      "wilsonLow": 0,
+      "wilsonHigh": 0.39034303365306455,
+      "failures": 0,
+      "passes": 6,
+      "skips": 0,
+      "observations": 6,
+      "failureRate": 0,
+      "runsSeen": 6,
+      "coverage": 1,
+      "presentInLastRun": true,
+      "duplicated": false,
+      "distinctErrors": 0,
+      "topError": "",
+      "quarantine": {
+        "eligible": false,
+        "blockedBy": [
+          "bucket is stable, not flaky",
+          "score 0.0000 is below the threshold 0.2"
+        ]
+      }
+    },
+    {
+      "file": "t/checkout.test.js",
+      "name": "checkout > renders the total",
+      "bucket": "stable",
+      "score": 0,
+      "wilsonLow": 0,
+      "wilsonHigh": 0.39034303365306455,
+      "failures": 0,
+      "passes": 6,
+      "skips": 0,
+      "observations": 6,
+      "failureRate": 0,
+      "runsSeen": 6,
+      "coverage": 1,
+      "presentInLastRun": true,
+      "duplicated": false,
+      "distinctErrors": 0,
+      "topError": "",
+      "quarantine": {
+        "eligible": false,
+        "blockedBy": [
+          "bucket is stable, not flaky",
+          "score 0.0000 is below the threshold 0.2"
+        ]
+      }
+    },
+    {
+      "file": "t/api.test.js",
+      "name": "applies the coupon code",
+      "bucket": "stable",
+      "score": 0,
+      "wilsonLow": 0,
+      "wilsonHigh": 0.5615060804490177,
+      "failures": 0,
+      "passes": 3,
+      "skips": 0,
+      "observations": 3,
+      "failureRate": 0,
+      "runsSeen": 3,
+      "coverage": 0.5,
+      "presentInLastRun": true,
+      "duplicated": false,
+      "distinctErrors": 0,
+      "topError": "",
+      "quarantine": {
+        "eligible": false,
+        "blockedBy": [
+          "bucket is stable, not flaky",
+          "score 0.0000 is below the threshold 0.2"
+        ]
+      }
+    }
+  ]
+}

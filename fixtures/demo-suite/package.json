@@ -1,0 +1,13 @@
+{
+  "name": "flakerank-demo-suite",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "description": "A suite with known flakes, used to prove the reporter works against real vitest.",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vitest": "4.1.11"
+  }
+}

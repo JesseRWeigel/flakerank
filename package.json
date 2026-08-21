@@ -1,0 +1,20 @@
+{
+  "name": "flakerank",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Vitest reporter that reruns a suite N times and ranks flaky tests by the Wilson lower bound of their failure rate, then writes a quarantine patch.",
+  "license": "MIT",
+  "bin": {
+    "flakerank": "bin/flakerank.mjs"
+  },
+  "exports": {
+    ".": "./src/index.mjs",
+    "./reporter": "./src/reporter.mjs"
+  },
+  "scripts": {
+    "test": "node --test tests/history.test.mjs tests/wilson.test.mjs tests/rank.test.mjs tests/letthrough.test.mjs tests/quarantine.test.mjs tests/report.test.mjs tests/reporter.test.mjs tests/cli.test.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

@@ -1,0 +1,210 @@
+{
+  "schema": "flakerank/history@1",
+  "note": "The same test name in two files. One of them flakes; a ranker keyed on the name alone would blame both.",
+  "runs": [
+    {
+      "schema": "flakerank/run@1",
+      "runId": "1",
+      "status": "failed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/a.test.js",
+          "name": "other",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/a.test.js",
+          "name": "renders",
+          "status": "failed",
+          "error": "connection reset by peer"
+        },
+        {
+          "file": "t/b.test.js",
+          "name": "other",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/b.test.js",
+          "name": "renders",
+          "status": "passed",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "schema": "flakerank/run@1",
+      "runId": "2",
+      "status": "failed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/a.test.js",
+          "name": "other",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/a.test.js",
+          "name": "renders",
+          "status": "failed",
+          "error": "connection reset by peer"
+        },
+        {
+          "file": "t/b.test.js",
+          "name": "other",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/b.test.js",
+          "name": "renders",
+          "status": "passed",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "schema": "flakerank/run@1",
+      "runId": "3",
+      "status": "failed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/a.test.js",
+          "name": "other",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/a.test.js",
+          "name": "renders",
+          "status": "failed",
+          "error": "connection reset by peer"
+        },
+        {
+          "file": "t/b.test.js",
+          "name": "other",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/b.test.js",
+          "name": "renders",
+          "status": "passed",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "schema": "flakerank/run@1",
+      "runId": "4",
+      "status": "failed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/a.test.js",
+          "name": "other",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/a.test.js",
+          "name": "renders",
+          "status": "failed",
+          "error": "connection reset by peer"
+        },
+        {
+          "file": "t/b.test.js",
+          "name": "other",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/b.test.js",
+          "name": "renders",
+          "status": "passed",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "schema": "flakerank/run@1",
+      "runId": "5",
+      "status": "passed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/a.test.js",
+          "name": "other",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/a.test.js",
+          "name": "renders",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/b.test.js",
+          "name": "other",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/b.test.js",
+          "name": "renders",
+          "status": "passed",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "schema": "flakerank/run@1",
+      "runId": "6",
+      "status": "passed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/a.test.js",
+          "name": "other",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/a.test.js",
+          "name": "renders",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/b.test.js",
+          "name": "other",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/b.test.js",
+          "name": "renders",
+          "status": "passed",
+          "error": ""
+        }
+      ]
+    }
+  ]
+}

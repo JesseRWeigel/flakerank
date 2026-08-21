@@ -1,0 +1,128 @@
+{
+  "schema": "flakerank/history@1",
+  "note": "A test failed once and was then deleted. Absence from the later runs is not three passes.",
+  "runs": [
+    {
+      "schema": "flakerank/run@1",
+      "runId": "1",
+      "status": "failed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/x.test.js",
+          "name": "genuinely flaky",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "helper cleans up",
+          "status": "failed",
+          "error": "connection reset by peer"
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "steady",
+          "status": "passed",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "schema": "flakerank/run@1",
+      "runId": "2",
+      "status": "failed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/x.test.js",
+          "name": "genuinely flaky",
+          "status": "failed",
+          "error": "connection reset by peer"
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "helper cleans up",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "steady",
+          "status": "passed",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "schema": "flakerank/run@1",
+      "runId": "3",
+      "status": "passed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/x.test.js",
+          "name": "genuinely flaky",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "steady",
+          "status": "passed",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "schema": "flakerank/run@1",
+      "runId": "4",
+      "status": "failed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/x.test.js",
+          "name": "genuinely flaky",
+          "status": "failed",
+          "error": "connection reset by peer"
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "steady",
+          "status": "passed",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "schema": "flakerank/run@1",
+      "runId": "5",
+      "status": "passed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/x.test.js",
+          "name": "genuinely flaky",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "steady",
+          "status": "passed",
+          "error": ""
+        }
+      ]
+    }
+  ]
+}

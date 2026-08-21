@@ -1,0 +1,206 @@
+{
+  "schema": "flakerank/history@1",
+  "note": "Everything fails every run. No run is an outlier, so nothing is excluded and nothing is flaky.",
+  "runs": [
+    {
+      "schema": "flakerank/run@1",
+      "runId": "1",
+      "status": "failed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/x.test.js",
+          "name": "case 1",
+          "status": "failed",
+          "error": "TypeError: undefined is not a function"
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "case 2",
+          "status": "failed",
+          "error": "TypeError: undefined is not a function"
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "case 3",
+          "status": "failed",
+          "error": "TypeError: undefined is not a function"
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "case 4",
+          "status": "failed",
+          "error": "TypeError: undefined is not a function"
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "case 5",
+          "status": "failed",
+          "error": "TypeError: undefined is not a function"
+        }
+      ]
+    },
+    {
+      "schema": "flakerank/run@1",
+      "runId": "2",
+      "status": "failed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/x.test.js",
+          "name": "case 1",
+          "status": "failed",
+          "error": "TypeError: undefined is not a function"
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "case 2",
+          "status": "failed",
+          "error": "TypeError: undefined is not a function"
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "case 3",
+          "status": "failed",
+          "error": "TypeError: undefined is not a function"
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "case 4",
+          "status": "failed",
+          "error": "TypeError: undefined is not a function"
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "case 5",
+          "status": "failed",
+          "error": "TypeError: undefined is not a function"
+        }
+      ]
+    },
+    {
+      "schema": "flakerank/run@1",
+      "runId": "3",
+      "status": "failed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/x.test.js",
+          "name": "case 1",
+          "status": "failed",
+          "error": "TypeError: undefined is not a function"
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "case 2",
+          "status": "failed",
+          "error": "TypeError: undefined is not a function"
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "case 3",
+          "status": "failed",
+          "error": "TypeError: undefined is not a function"
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "case 4",
+          "status": "failed",
+          "error": "TypeError: undefined is not a function"
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "case 5",
+          "status": "failed",
+          "error": "TypeError: undefined is not a function"
+        }
+      ]
+    },
+    {
+      "schema": "flakerank/run@1",
+      "runId": "4",
+      "status": "failed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/x.test.js",
+          "name": "case 1",
+          "status": "failed",
+          "error": "TypeError: undefined is not a function"
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "case 2",
+          "status": "failed",
+          "error": "TypeError: undefined is not a function"
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "case 3",
+          "status": "failed",
+          "error": "TypeError: undefined is not a function"
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "case 4",
+          "status": "failed",
+          "error": "TypeError: undefined is not a function"
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "case 5",
+          "status": "failed",
+          "error": "TypeError: undefined is not a function"
+        }
+      ]
+    },
+    {
+      "schema": "flakerank/run@1",
+      "runId": "5",
+      "status": "failed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/x.test.js",
+          "name": "case 1",
+          "status": "failed",
+          "error": "TypeError: undefined is not a function"
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "case 2",
+          "status": "failed",
+          "error": "TypeError: undefined is not a function"
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "case 3",
+          "status": "failed",
+          "error": "TypeError: undefined is not a function"
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "case 4",
+          "status": "failed",
+          "error": "TypeError: undefined is not a function"
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "case 5",
+          "status": "failed",
+          "error": "TypeError: undefined is not a function"
+        }
+      ]
+    }
+  ]
+}

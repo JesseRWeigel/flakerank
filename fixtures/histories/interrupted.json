@@ -1,0 +1,148 @@
+{
+  "schema": "flakerank/history@1",
+  "note": "Run 3 was cancelled part way through. Its partial results are not evidence.",
+  "runs": [
+    {
+      "schema": "flakerank/run@1",
+      "runId": "1",
+      "status": "passed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/x.test.js",
+          "name": "fifth",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "first",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "fourth",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "second",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "third",
+          "status": "passed",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "schema": "flakerank/run@1",
+      "runId": "2",
+      "status": "passed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/x.test.js",
+          "name": "fifth",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "first",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "fourth",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "second",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "third",
+          "status": "passed",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "schema": "flakerank/run@1",
+      "runId": "3",
+      "status": "interrupted",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/x.test.js",
+          "name": "first",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "second",
+          "status": "failed",
+          "error": "test timed out in 5000ms"
+        }
+      ]
+    },
+    {
+      "schema": "flakerank/run@1",
+      "runId": "4",
+      "status": "passed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/x.test.js",
+          "name": "fifth",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "first",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "fourth",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "second",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "third",
+          "status": "passed",
+          "error": ""
+        }
+      ]
+    }
+  ]
+}

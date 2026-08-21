@@ -1,0 +1,418 @@
+{
+  "schema": "flakerank/history@1",
+  "note": "Seven real runs of fixtures/demo-suite through the reporter. Run 4 had FLAKERANK_INFRA=1 set, which is a stand-in for the CI box falling over.",
+  "runs": [
+    {
+      "schema": "flakerank/run@1",
+      "runId": "1",
+      "status": "failed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/api.test.js",
+          "name": "api > handles a 500 from upstream",
+          "status": "failed",
+          "error": "upstream returned 500, retry budget exhausted"
+        },
+        {
+          "file": "t/api.test.js",
+          "name": "api > parses the v2 receipt",
+          "status": "failed",
+          "error": "cannot read properties of undefined (reading 'lineItems')"
+        },
+        {
+          "file": "t/api.test.js",
+          "name": "api > sorts results by relevance",
+          "status": "skipped",
+          "error": ""
+        },
+        {
+          "file": "t/api.test.js",
+          "name": "api > sums line items",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/api.test.js",
+          "name": "applies the coupon",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/api.test.js",
+          "name": "parses the v1 receipt",
+          "status": "failed",
+          "error": "v1 receipts are no longer supported"
+        },
+        {
+          "file": "t/checkout.test.js",
+          "name": "checkout > formats currency",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/checkout.test.js",
+          "name": "checkout > renders the total",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/checkout.test.js",
+          "name": "checkout > retries the payment webhook",
+          "status": "passed",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "schema": "flakerank/run@1",
+      "runId": "2",
+      "status": "failed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/api.test.js",
+          "name": "api > handles a 500 from upstream",
+          "status": "failed",
+          "error": "upstream returned 500, retry budget exhausted"
+        },
+        {
+          "file": "t/api.test.js",
+          "name": "api > parses the v2 receipt",
+          "status": "failed",
+          "error": "cannot read properties of undefined (reading 'lineItems')"
+        },
+        {
+          "file": "t/api.test.js",
+          "name": "api > sorts results by relevance",
+          "status": "skipped",
+          "error": ""
+        },
+        {
+          "file": "t/api.test.js",
+          "name": "api > sums line items",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/api.test.js",
+          "name": "applies the coupon",
+          "status": "failed",
+          "error": "coupon service returned a stale total"
+        },
+        {
+          "file": "t/checkout.test.js",
+          "name": "checkout > formats currency",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/checkout.test.js",
+          "name": "checkout > renders the total",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/checkout.test.js",
+          "name": "checkout > retries the payment webhook",
+          "status": "failed",
+          "error": "payment webhook timed out after 2000ms"
+        }
+      ]
+    },
+    {
+      "schema": "flakerank/run@1",
+      "runId": "3",
+      "status": "failed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/api.test.js",
+          "name": "api > handles a 500 from upstream",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/api.test.js",
+          "name": "api > parses the v2 receipt",
+          "status": "failed",
+          "error": "cannot read properties of undefined (reading 'lineItems')"
+        },
+        {
+          "file": "t/api.test.js",
+          "name": "api > sorts results by relevance",
+          "status": "skipped",
+          "error": ""
+        },
+        {
+          "file": "t/api.test.js",
+          "name": "api > sums line items",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/api.test.js",
+          "name": "applies the coupon",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/checkout.test.js",
+          "name": "checkout > formats currency",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/checkout.test.js",
+          "name": "checkout > renders the total",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/checkout.test.js",
+          "name": "checkout > retries the payment webhook",
+          "status": "failed",
+          "error": "payment webhook timed out after 2000ms"
+        }
+      ]
+    },
+    {
+      "schema": "flakerank/run@1",
+      "runId": "4",
+      "status": "failed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/api.test.js",
+          "name": "api > handles a 500 from upstream",
+          "status": "failed",
+          "error": "JavaScript heap out of memory"
+        },
+        {
+          "file": "t/api.test.js",
+          "name": "api > parses the v2 receipt",
+          "status": "failed",
+          "error": "JavaScript heap out of memory"
+        },
+        {
+          "file": "t/api.test.js",
+          "name": "api > sorts results by relevance",
+          "status": "skipped",
+          "error": ""
+        },
+        {
+          "file": "t/api.test.js",
+          "name": "api > sums line items",
+          "status": "failed",
+          "error": "JavaScript heap out of memory"
+        },
+        {
+          "file": "t/api.test.js",
+          "name": "applies the coupon code",
+          "status": "failed",
+          "error": "JavaScript heap out of memory"
+        },
+        {
+          "file": "t/checkout.test.js",
+          "name": "checkout > formats currency",
+          "status": "failed",
+          "error": "JavaScript heap out of memory"
+        },
+        {
+          "file": "t/checkout.test.js",
+          "name": "checkout > renders the total",
+          "status": "failed",
+          "error": "JavaScript heap out of memory"
+        },
+        {
+          "file": "t/checkout.test.js",
+          "name": "checkout > retries the payment webhook",
+          "status": "failed",
+          "error": "JavaScript heap out of memory"
+        }
+      ]
+    },
+    {
+      "schema": "flakerank/run@1",
+      "runId": "5",
+      "status": "failed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/api.test.js",
+          "name": "api > handles a 500 from upstream",
+          "status": "failed",
+          "error": "upstream returned 500, retry budget exhausted"
+        },
+        {
+          "file": "t/api.test.js",
+          "name": "api > parses the v2 receipt",
+          "status": "failed",
+          "error": "cannot read properties of undefined (reading 'lineItems')"
+        },
+        {
+          "file": "t/api.test.js",
+          "name": "api > sorts results by relevance",
+          "status": "skipped",
+          "error": ""
+        },
+        {
+          "file": "t/api.test.js",
+          "name": "api > sums line items",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/api.test.js",
+          "name": "applies the coupon code",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/checkout.test.js",
+          "name": "checkout > formats currency",
+          "status": "failed",
+          "error": "locale data was not loaded yet"
+        },
+        {
+          "file": "t/checkout.test.js",
+          "name": "checkout > renders the total",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/checkout.test.js",
+          "name": "checkout > retries the payment webhook",
+          "status": "passed",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "schema": "flakerank/run@1",
+      "runId": "6",
+      "status": "failed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/api.test.js",
+          "name": "api > handles a 500 from upstream",
+          "status": "failed",
+          "error": "upstream returned 500, retry budget exhausted"
+        },
+        {
+          "file": "t/api.test.js",
+          "name": "api > parses the v2 receipt",
+          "status": "failed",
+          "error": "cannot read properties of undefined (reading 'lineItems')"
+        },
+        {
+          "file": "t/api.test.js",
+          "name": "api > sorts results by relevance",
+          "status": "skipped",
+          "error": ""
+        },
+        {
+          "file": "t/api.test.js",
+          "name": "api > sums line items",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/api.test.js",
+          "name": "applies the coupon code",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/checkout.test.js",
+          "name": "checkout > formats currency",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/checkout.test.js",
+          "name": "checkout > renders the total",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/checkout.test.js",
+          "name": "checkout > retries the payment webhook",
+          "status": "failed",
+          "error": "payment webhook timed out after 2000ms"
+        }
+      ]
+    },
+    {
+      "schema": "flakerank/run@1",
+      "runId": "7",
+      "status": "failed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/api.test.js",
+          "name": "api > handles a 500 from upstream",
+          "status": "failed",
+          "error": "upstream returned 500, retry budget exhausted"
+        },
+        {
+          "file": "t/api.test.js",
+          "name": "api > parses the v2 receipt",
+          "status": "failed",
+          "error": "cannot read properties of undefined (reading 'lineItems')"
+        },
+        {
+          "file": "t/api.test.js",
+          "name": "api > sorts results by relevance",
+          "status": "skipped",
+          "error": ""
+        },
+        {
+          "file": "t/api.test.js",
+          "name": "api > sums line items",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/api.test.js",
+          "name": "applies the coupon code",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/checkout.test.js",
+          "name": "checkout > formats currency",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/checkout.test.js",
+          "name": "checkout > renders the total",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/checkout.test.js",
+          "name": "checkout > retries the payment webhook",
+          "status": "failed",
+          "error": "payment webhook timed out after 2000ms"
+        }
+      ]
+    }
+  ]
+}

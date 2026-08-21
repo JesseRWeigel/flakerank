@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>flakerank</title>
+<style>
+  :root { color-scheme: light dark; --bg:#fff; --fg:#16181d; --mut:#5b6270; --line:#dcdfe6; --acc:#8a1c1c; --card:#f6f7f9; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#101216; --fg:#e6e8ec; --mut:#9aa3b2; --line:#272b33; --acc:#ff9a8a; --card:#171a20; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; }
+  main { max-width: 62rem; margin: 0 auto; padding: 3rem 1.25rem 5rem; }
+  h1 { font-size: 2rem; margin: 0 0 .25rem; letter-spacing: -.02em; }
+  h2 { font-size: 1.15rem; margin: 2.5rem 0 .75rem; }
+  p.lede { color: var(--mut); margin: 0 0 2rem; max-width: 46rem; }
+  .wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+  th, td { text-align: left; padding: .55rem .75rem; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { font-weight: 600; color: var(--mut); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+  tr:last-child td { border-bottom: 0; }
+  td.num { font-variant-numeric: tabular-nums; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .tag { font-size:.75rem; padding:.1rem .45rem; border-radius:999px; border:1px solid var(--line); color:var(--mut); }
+  .tag.flaky { color: var(--acc); border-color: var(--acc); }
+  .why { color: var(--mut); font-size: .85rem; }
+  pre.patch { background: var(--card); border:1px solid var(--line); border-radius:10px; padding:1rem; overflow-x:auto; font-size:.85rem; }
+  ul { padding-left: 1.1rem; }
+  a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <h1>flakerank</h1>
+  <p class="lede">Seven real runs of the same test suite against the same commit, ranked by how much
+  evidence there is that a test disagrees with itself. The score is the lower bound of the 95% Wilson
+  interval on the failure rate, so one failure in six runs scores 0.03 and five in six scores 0.44.</p>
+
+  <h2>The ranking</h2>
+  <div class="wrap"><table id="ranking"><thead><tr>
+    <th>#</th><th>score</th><th>fails</th><th>runs seen</th><th>rate</th><th>bucket</th><th>quarantine</th><th>test</th>
+  </tr></thead><tbody></tbody></table></div>
+  <p class="why" id="notes"></p>
+
+  <h2>What was left alone, and why</h2>
+  <ul id="blocked"></ul>
+
+  <h2>The patch it produced</h2>
+  <pre class="patch" id="patch"></pre>
+
+  <h2>How to read the buckets</h2>
+  <ul>
+    <li><strong>flaky</strong>: passed sometimes and failed sometimes. Only these are ranked.</li>
+    <li><strong>broken</strong>: failed every run it ran. Not a flake, and never quarantined.</li>
+    <li><strong>insufficient</strong>: failed every run it ran, but ran fewer than three times.</li>
+    <li><strong>no_evidence</strong>: never actually ran, so nothing can be said about it.</li>
+    <li><strong>stable</strong>: never failed.</li>
+  </ul>
+
+  <p class="why"><a href="https://github.com/JesseRWeigel/flakerank">Source, tests, and the
+  verification transcript</a>. One of a public catalog of build ideas:
+  <a href="https://github.com/JesseRWeigel/722-things-to-build">722 things to build</a>.</p>
+</main>
+
+<script type="application/json" id="report">
+{
+  "schema": "flakerank/report@1",
+  "options": {
+    "z": 1.96,
+    "minRunsForBroken": 3,
+    "quarantineThreshold": 0.2,
+    "minCoverage": 0.5
+  },
+  "runs": {
+    "total": 7,
+    "usable": 6,
+    "ids": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7"
+    ],
+    "usableIds": [
+      "1",
+      "2",
+      "3",
+      "5",
+      "6",
+      "7"
+    ]
+  },
+  "unreliable": false,
+  "unreliableReason": "",
+  "suspectRuns": [
+    {
+      "runId": "4",
+      "reasons": [
+        "7 of 7 tests failed (100.0%), against a median of 42.9% across the other 6 runs"
+      ]
+    }
+  ],
+  "runStats": [
+    {
+      "runId": "1",
+      "passed": 5,
+      "failed": 3,
+      "n": 8,
+      "failRate": 0.375
+    },
+    {
+      "runId": "2",
+      "passed": 3,
+      "failed": 4,
+      "n": 7,
+      "failRate": 0.5714285714285714
+    },
+    {
+      "runId": "3",
+      "passed": 5,
+      "failed": 2,
+      "n": 7,
+      "failRate": 0.2857142857142857
+    },
+    {
+      "runId": "4",
+      "passed": 0,
+      "failed": 7,
+      "n": 7,
+      "failRate": 1
+    },
+    {
+      "runId": "5",
+      "passed": 4,
+      "failed": 3,
+      "n": 7,
+      "failRate": 0.42857142857142855
+    },
+    {
+      "runId": "6",
+      "passed": 4,
+      "failed": 3,
+      "n": 7,
+      "failRate": 0.42857142857142855
+    },
+    {
+      "runId": "7",
+      "passed": 4,
+      "failed": 3,
+      "n": 7,
+      "failRate": 0.42857142857142855
+    }
+  ],
+  "moduleErrorRuns": [],
+  "renameCandidates": [
+    {
+      "file": "t/api.test.js",
+      "disappeared": "applies the coupon",
+      "lastSeenRun": "3",
+      "appeared": "applies the coupon code",
+      "appearedAtRun": "5",
+      "similarity": 0.8717948717948718
+    }
+  ],
+  "ranking": [
+    {
+      "file": "t/api.test.js",
+      "name": "api > handles a 500 from upstream",
+      "bucket": "flaky",
+      "score": 0.4364905634363539,
+      "wilsonLow": 0.4364905634363539,
+      "wilsonHigh": 0.9699474141282698,
+      "failures": 5,
+      "passes": 1,
+      "skips": 0,
+      "observations": 6,
+      "failureRate": 0.8333333333333334,
+      "runsSeen": 6,
+      "coverage": 1,
+      "presentInLastRun": true,
+      "duplicated": false,
+      "distinctErrors": 1,
+      "topError": "upstream returned 500, retry budget exhausted",
+      "quarantine": {
+        "eligible": true,
+        "blockedBy": []
+      }
+    },
+    {
+      "file": "t/checkout.test.js",
+      "name": "checkout > retries the payment webhook",
+      "bucket": "flaky",
+      "score": 0.29998832134152875,
+      "wilsonLow": 0.29998832134152875,
+      "wilsonHigh": 0.9032306674407832,
+      "failures": 4,
+      "passes": 2,
+      "skips": 0,
+      "observations": 6,
+      "failureRate": 0.6666666666666666,
+      "runsSeen": 6,
+      "coverage": 1,
+      "presentInLastRun": true,
+      "duplicated": false,
+      "distinctErrors": 1,
+      "topError": "payment webhook timed out after 2000ms",
+      "quarantine": {
+        "eligible": true,
+        "blockedBy": []
+      }
+    },
+    {
+      "file": "t/api.test.js",
+      "name": "applies the coupon",
+      "bucket": "flaky",
+      "score": 0.061490315276160445,
+      "wilsonLow": 0.061490315276160445,
+      "wilsonHigh": 0.7923450448735121,
+      "failures": 1,
+      "passes": 2,
+      "skips": 0,
+      "observations": 3,
+      "failureRate": 0.3333333333333333,
+      "runsSeen": 3,
+      "coverage": 0.5,
+      "presentInLastRun": false,
+      "duplicated": false,
+      "distinctErrors": 1,
+      "topError": "coupon service returned a stale total",
+      "quarantine": {
+        "eligible": false,
+        "blockedBy": [
+          "score 0.0615 is below the threshold 0.2",
+          "not present in the most recent usable run",
+          "looks like it was renamed rather than deleted"
+        ]
+      }
+    },
+    {
+      "file": "t/checkout.test.js",
+      "name": "checkout > formats currency",
+      "bucket": "flaky",
+      "score": 0.030052585871730264,
+      "wilsonLow": 0.030052585871730264,
+      "wilsonHigh": 0.5635094365636462,
+      "failures": 1,
+      "passes": 5,
+      "skips": 0,
+      "observations": 6,
+      "failureRate": 0.16666666666666666,
+      "runsSeen": 6,
+      "coverage": 1,
+      "presentInLastRun": true,
+      "duplicated": false,
+      "distinctErrors": 1,
+      "topError": "locale data was not loaded yet",
+      "quarantine": {
+        "eligible": false,
+        "blockedBy": [
+          "score 0.0301 is below the threshold 0.2"
+        ]
+      }
+    },
+    {
+      "file": "t/api.test.js",
+      "name": "api > parses the v2 receipt",
+      "bucket": "broken",
+      "score": 0,
+      "wilsonLow": 0.6096569663469356,
+      "wilsonHigh": 1,
+      "failures": 6,
+      "passes": 0,
+      "skips": 0,
+      "observations": 6,
+      "failureRate": 1,
+      "runsSeen": 6,
+      "coverage": 1,
+      "presentInLastRun": true,
+      "duplicated": false,
+      "distinctErrors": 1,
+      "topError": "cannot read properties of undefined (reading 'lineItems')",
+      "quarantine": {
+        "eligible": false,
+        "blockedBy": [
+          "bucket is broken, not flaky",
+          "score 0.0000 is below the threshold 0.2"
+        ]
+      }
+    },
+    {
+      "file": "t/api.test.js",
+      "name": "parses the v1 receipt",
+      "bucket": "insufficient",
+      "score": 0,
+      "wilsonLow": 0.2065432914738929,
+      "wilsonHigh": 1,
+      "failures": 1,
+      "passes": 0,
+      "skips": 0,
+      "observations": 1,
+      "failureRate": 1,
+      "runsSeen": 1,
+      "coverage": 0.16666666666666666,
+      "presentInLastRun": false,
+      "duplicated": false,
+      "distinctErrors": 1,
+      "topError": "v1 receipts are no longer supported",
+      "quarantine": {
+        "eligible": false,
+        "blockedBy": [
+          "bucket is insufficient, not flaky",
+          "score 0.0000 is below the threshold 0.2",
+          "seen in only 1 of the usable runs",
+          "not present in the most recent usable run"
+        ]
+      }
+    },
+    {
+      "file": "t/api.test.js",
+      "name": "api > sorts results by relevance",
+      "bucket": "no_evidence",
+      "score": 0,
+      "wilsonLow": 0,
+      "wilsonHigh": 1,
+      "failures": 0,
+      "passes": 0,
+      "skips": 6,
+      "observations": 0,
+      "failureRate": 0,
+      "runsSeen": 6,
+      "coverage": 1,
+      "presentInLastRun": true,
+      "duplicated": false,
+      "distinctErrors": 0,
+      "topError": "",
+      "quarantine": {
+        "eligible": false,
+        "blockedBy": [
+          "bucket is no_evidence, not flaky",
+          "score 0.0000 is below the threshold 0.2"
+        ]
+      }
+    },
+    {
+      "file": "t/api.test.js",
+      "name": "api > sums line items",
+      "bucket": "stable",
+      "score": 0,
+      "wilsonLow": 0,
+      "wilsonHigh": 0.39034303365306455,
+      "failures": 0,
+      "passes": 6,
+      "skips": 0,
+      "observations": 6,
+      "failureRate": 0,
+      "runsSeen": 6,
+      "coverage": 1,
+      "presentInLastRun": true,
+      "duplicated": false,
+      "distinctErrors": 0,
+      "topError": "",
+      "quarantine": {
+        "eligible": false,
+        "blockedBy": [
+          "bucket is stable, not flaky",
+          "score 0.0000 is below the threshold 0.2"
+        ]
+      }
+    },
+    {
+      "file": "t/checkout.test.js",
+      "name": "checkout > renders the total",
+      "bucket": "stable",
+      "score": 0,
+      "wilsonLow": 0,
+      "wilsonHigh": 0.39034303365306455,
+      "failures": 0,
+      "passes": 6,
+      "skips": 0,
+      "observations": 6,
+      "failureRate": 0,
+      "runsSeen": 6,
+      "coverage": 1,
+      "presentInLastRun": true,
+      "duplicated": false,
+      "distinctErrors": 0,
+      "topError": "",
+      "quarantine": {
+        "eligible": false,
+        "blockedBy": [
+          "bucket is stable, not flaky",
+          "score 0.0000 is below the threshold 0.2"
+        ]
+      }
+    },
+    {
+      "file": "t/api.test.js",
+      "name": "applies the coupon code",
+      "bucket": "stable",
+      "score": 0,
+      "wilsonLow": 0,
+      "wilsonHigh": 0.5615060804490177,
+      "failures": 0,
+      "passes": 3,
+      "skips": 0,
+      "observations": 3,
+      "failureRate": 0,
+      "runsSeen": 3,
+      "coverage": 0.5,
+      "presentInLastRun": true,
+      "duplicated": false,
+      "distinctErrors": 0,
+      "topError": "",
+      "quarantine": {
+        "eligible": false,
+        "blockedBy": [
+          "bucket is stable, not flaky",
+          "score 0.0000 is below the threshold 0.2"
+        ]
+      }
+    }
+  ]
+}
+</script>
+<script type="application/json" id="patch-text">
+"--- a/t/api.test.js\n+++ b/t/api.test.js\n@@ -4,7 +4,8 @@\n \n describe('api', () => {\n   // Fails five of six. Lower bound 0.4365, the top of the ranking.\n-  test('handles a 500 from upstream', () => {\n+  // flakerank: quarantined. Wilson lower bound 0.4365 from 5 failures in 6 runs.\n+  test.skip('handles a 500 from upstream', () => {\n     if ([1, 2, 5, 6, 7].includes(RUN)) throw new Error('upstream returned 500, retry budget exhausted');\n     expect(true).toBe(true);\n   });\n--- a/t/checkout.test.js\n+++ b/t/checkout.test.js\n@@ -12,7 +12,8 @@\n \n   // Fails in four of the six usable runs. Wilson lower bound 0.3000, above the\n   // default quarantine threshold, so this one ends up in the patch.\n-  test('retries the payment webhook', () => {\n+  // flakerank: quarantined. Wilson lower bound 0.3000 from 4 failures in 6 runs.\n+  test.skip('retries the payment webhook', () => {\n     if ([2, 3, 6, 7].includes(RUN)) throw new Error('payment webhook timed out after 2000ms');\n     expect(true).toBe(true);\n   });\n"
+</script>
+<script>
+  const report = JSON.parse(document.getElementById('report').textContent);
+  const patch = JSON.parse(document.getElementById('patch-text').textContent);
+  const tbody = document.querySelector('#ranking tbody');
+  report.ranking.forEach((r, i) => {
+    const tr = document.createElement('tr');
+    const cells = [
+      String(i + 1),
+      r.bucket === 'flaky' ? r.score.toFixed(4) : '',
+      r.observations ? `${r.failures}/${r.observations}` : '',
+      `${r.runsSeen}/${report.runs.usable}`,
+      r.observations ? r.failureRate.toFixed(3) : '',
+      r.bucket,
+      r.quarantine.eligible ? 'yes' : 'no',
+      `${r.file} > ${r.name}`,
+    ];
+    cells.forEach((c, j) => {
+      const td = document.createElement('td');
+      if (j === 5) {
+        const s = document.createElement('span');
+        s.className = 'tag' + (c === 'flaky' ? ' flaky' : '');
+        s.textContent = c;
+        td.appendChild(s);
+      } else {
+        td.textContent = c;
+        if (j >= 1 && j <= 4) td.className = 'num';
+      }
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  const excluded = report.suspectRuns.map((s) => `run ${s.runId} (${s.reasons.join('; ')})`).join(', ');
+  document.getElementById('notes').textContent =
+    `${report.runs.usable} of ${report.runs.total} runs were used. Excluded: ${excluded || 'none'}.`;
+  const ul = document.getElementById('blocked');
+  report.ranking.filter((r) => !r.quarantine.eligible && r.bucket !== 'stable').forEach((r) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<code>${r.name}</code>: ${r.quarantine.blockedBy.join('; ')}`;
+    ul.appendChild(li);
+  });
+  document.getElementById('patch').textContent = patch;
+</script>
+</body>
+</html>

@@ -1,0 +1,3771 @@
+{
+  "quarantine_demo": {
+    "log": [
+      "flakerank: quarantining t/api.test.js > api > handles a 500 from upstream",
+      "flakerank: quarantining t/checkout.test.js > checkout > retries the payment webhook",
+      "flakerank: 2 quarantined, 0 refused"
+    ],
+    "patch": "--- a/t/api.test.js\n+++ b/t/api.test.js\n@@ -4,7 +4,8 @@\n \n describe('api', () => {\n   // Fails five of six. Lower bound 0.4365, the top of the ranking.\n-  test('handles a 500 from upstream', () => {\n+  // flakerank: quarantined. Wilson lower bound 0.4365 from 5 failures in 6 runs.\n+  test.skip('handles a 500 from upstream', () => {\n     if ([1, 2, 5, 6, 7].includes(RUN)) throw new Error('upstream returned 500, retry budget exhausted');\n     expect(true).toBe(true);\n   });\n--- a/t/checkout.test.js\n+++ b/t/checkout.test.js\n@@ -12,7 +12,8 @@\n \n   // Fails in four of the six usable runs. Wilson lower bound 0.3000, above the\n   // default quarantine threshold, so this one ends up in the patch.\n-  test('retries the payment webhook', () => {\n+  // flakerank: quarantined. Wilson lower bound 0.3000 from 4 failures in 6 runs.\n+  test.skip('retries the payment webhook', () => {\n     if ([2, 3, 6, 7].includes(RUN)) throw new Error('payment webhook timed out after 2000ms');\n     expect(true).toBe(true);\n   });\n"
+  },
+  "reporter_replay": [
+    {
+      "commit": "",
+      "moduleErrors": [],
+      "runId": "1",
+      "schema": "flakerank/run@1",
+      "status": "failed",
+      "tests": [
+        {
+          "error": "upstream returned 500, retry budget exhausted",
+          "file": "t/api.test.js",
+          "name": "api > handles a 500 from upstream",
+          "status": "failed"
+        },
+        {
+          "error": "cannot read properties of undefined (reading 'lineItems')",
+          "file": "t/api.test.js",
+          "name": "api > parses the v2 receipt",
+          "status": "failed"
+        },
+        {
+          "error": "",
+          "file": "t/api.test.js",
+          "name": "api > sorts results by relevance",
+          "status": "skipped"
+        },
+        {
+          "error": "",
+          "file": "t/api.test.js",
+          "name": "api > sums line items",
+          "status": "passed"
+        },
+        {
+          "error": "",
+          "file": "t/api.test.js",
+          "name": "applies the coupon",
+          "status": "passed"
+        },
+        {
+          "error": "v1 receipts are no longer supported",
+          "file": "t/api.test.js",
+          "name": "parses the v1 receipt",
+          "status": "failed"
+        },
+        {
+          "error": "",
+          "file": "t/checkout.test.js",
+          "name": "checkout > formats currency",
+          "status": "passed"
+        },
+        {
+          "error": "",
+          "file": "t/checkout.test.js",
+          "name": "checkout > renders the total",
+          "status": "passed"
+        },
+        {
+          "error": "",
+          "file": "t/checkout.test.js",
+          "name": "checkout > retries the payment webhook",
+          "status": "passed"
+        }
+      ],
+      "unhandledErrors": 0
+    },
+    {
+      "commit": "",
+      "moduleErrors": [],
+      "runId": "2",
+      "schema": "flakerank/run@1",
+      "status": "failed",
+      "tests": [
+        {
+          "error": "upstream returned 500, retry budget exhausted",
+          "file": "t/api.test.js",
+          "name": "api > handles a 500 from upstream",
+          "status": "failed"
+        },
+        {
+          "error": "cannot read properties of undefined (reading 'lineItems')",
+          "file": "t/api.test.js",
+          "name": "api > parses the v2 receipt",
+          "status": "failed"
+        },
+        {
+          "error": "",
+          "file": "t/api.test.js",
+          "name": "api > sorts results by relevance",
+          "status": "skipped"
+        },
+        {
+          "error": "",
+          "file": "t/api.test.js",
+          "name": "api > sums line items",
+          "status": "passed"
+        },
+        {
+          "error": "coupon service returned a stale total",
+          "file": "t/api.test.js",
+          "name": "applies the coupon",
+          "status": "failed"
+        },
+        {
+          "error": "",
+          "file": "t/checkout.test.js",
+          "name": "checkout > formats currency",
+          "status": "passed"
+        },
+        {
+          "error": "",
+          "file": "t/checkout.test.js",
+          "name": "checkout > renders the total",
+          "status": "passed"
+        },
+        {
+          "error": "payment webhook timed out after 2000ms",
+          "file": "t/checkout.test.js",
+          "name": "checkout > retries the payment webhook",
+          "status": "failed"
+        }
+      ],
+      "unhandledErrors": 0
+    },
+    {
+      "commit": "",
+      "moduleErrors": [],
+      "runId": "3",
+      "schema": "flakerank/run@1",
+      "status": "failed",
+      "tests": [
+        {
+          "error": "",
+          "file": "t/api.test.js",
+          "name": "api > handles a 500 from upstream",
+          "status": "passed"
+        },
+        {
+          "error": "cannot read properties of undefined (reading 'lineItems')",
+          "file": "t/api.test.js",
+          "name": "api > parses the v2 receipt",
+          "status": "failed"
+        },
+        {
+          "error": "",
+          "file": "t/api.test.js",
+          "name": "api > sorts results by relevance",
+          "status": "skipped"
+        },
+        {
+          "error": "",
+          "file": "t/api.test.js",
+          "name": "api > sums line items",
+          "status": "passed"
+        },
+        {
+          "error": "",
+          "file": "t/api.test.js",
+          "name": "applies the coupon",
+          "status": "passed"
+        },
+        {
+          "error": "",
+          "file": "t/checkout.test.js",
+          "name": "checkout > formats currency",
+          "status": "passed"
+        },
+        {
+          "error": "",
+          "file": "t/checkout.test.js",
+          "name": "checkout > renders the total",
+          "status": "passed"
+        },
+        {
+          "error": "payment webhook timed out after 2000ms",
+          "file": "t/checkout.test.js",
+          "name": "checkout > retries the payment webhook",
+          "status": "failed"
+        }
+      ],
+      "unhandledErrors": 0
+    },
+    {
+      "commit": "",
+      "moduleErrors": [],
+      "runId": "4",
+      "schema": "flakerank/run@1",
+      "status": "failed",
+      "tests": [
+        {
+          "error": "JavaScript heap out of memory",
+          "file": "t/api.test.js",
+          "name": "api > handles a 500 from upstream",
+          "status": "failed"
+        },
+        {
+          "error": "JavaScript heap out of memory",
+          "file": "t/api.test.js",
+          "name": "api > parses the v2 receipt",
+          "status": "failed"
+        },
+        {
+          "error": "",
+          "file": "t/api.test.js",
+          "name": "api > sorts results by relevance",
+          "status": "skipped"
+        },
+        {
+          "error": "JavaScript heap out of memory",
+          "file": "t/api.test.js",
+          "name": "api > sums line items",
+          "status": "failed"
+        },
+        {
+          "error": "JavaScript heap out of memory",
+          "file": "t/api.test.js",
+          "name": "applies the coupon code",
+          "status": "failed"
+        },
+        {
+          "error": "JavaScript heap out of memory",
+          "file": "t/checkout.test.js",
+          "name": "checkout > formats currency",
+          "status": "failed"
+        },
+        {
+          "error": "JavaScript heap out of memory",
+          "file": "t/checkout.test.js",
+          "name": "checkout > renders the total",
+          "status": "failed"
+        },
+        {
+          "error": "JavaScript heap out of memory",
+          "file": "t/checkout.test.js",
+          "name": "checkout > retries the payment webhook",
+          "status": "failed"
+        }
+      ],
+      "unhandledErrors": 0
+    },
+    {
+      "commit": "",
+      "moduleErrors": [],
+      "runId": "5",
+      "schema": "flakerank/run@1",
+      "status": "failed",
+      "tests": [
+        {
+          "error": "upstream returned 500, retry budget exhausted",
+          "file": "t/api.test.js",
+          "name": "api > handles a 500 from upstream",
+          "status": "failed"
+        },
+        {
+          "error": "cannot read properties of undefined (reading 'lineItems')",
+          "file": "t/api.test.js",
+          "name": "api > parses the v2 receipt",
+          "status": "failed"
+        },
+        {
+          "error": "",
+          "file": "t/api.test.js",
+          "name": "api > sorts results by relevance",
+          "status": "skipped"
+        },
+        {
+          "error": "",
+          "file": "t/api.test.js",
+          "name": "api > sums line items",
+          "status": "passed"
+        },
+        {
+          "error": "",
+          "file": "t/api.test.js",
+          "name": "applies the coupon code",
+          "status": "passed"
+        },
+        {
+          "error": "locale data was not loaded yet",
+          "file": "t/checkout.test.js",
+          "name": "checkout > formats currency",
+          "status": "failed"
+        },
+        {
+          "error": "",
+          "file": "t/checkout.test.js",
+          "name": "checkout > renders the total",
+          "status": "passed"
+        },
+        {
+          "error": "",
+          "file": "t/checkout.test.js",
+          "name": "checkout > retries the payment webhook",
+          "status": "passed"
+        }
+      ],
+      "unhandledErrors": 0
+    },
+    {
+      "commit": "",
+      "moduleErrors": [],
+      "runId": "6",
+      "schema": "flakerank/run@1",
+      "status": "failed",
+      "tests": [
+        {
+          "error": "upstream returned 500, retry budget exhausted",
+          "file": "t/api.test.js",
+          "name": "api > handles a 500 from upstream",
+          "status": "failed"
+        },
+        {
+          "error": "cannot read properties of undefined (reading 'lineItems')",
+          "file": "t/api.test.js",
+          "name": "api > parses the v2 receipt",
+          "status": "failed"
+        },
+        {
+          "error": "",
+          "file": "t/api.test.js",
+          "name": "api > sorts results by relevance",
+          "status": "skipped"
+        },
+        {
+          "error": "",
+          "file": "t/api.test.js",
+          "name": "api > sums line items",
+          "status": "passed"
+        },
+        {
+          "error": "",
+          "file": "t/api.test.js",
+          "name": "applies the coupon code",
+          "status": "passed"
+        },
+        {
+          "error": "",
+          "file": "t/checkout.test.js",
+          "name": "checkout > formats currency",
+          "status": "passed"
+        },
+        {
+          "error": "",
+          "file": "t/checkout.test.js",
+          "name": "checkout > renders the total",
+          "status": "passed"
+        },
+        {
+          "error": "payment webhook timed out after 2000ms",
+          "file": "t/checkout.test.js",
+          "name": "checkout > retries the payment webhook",
+          "status": "failed"
+        }
+      ],
+      "unhandledErrors": 0
+    },
+    {
+      "commit": "",
+      "moduleErrors": [],
+      "runId": "7",
+      "schema": "flakerank/run@1",
+      "status": "failed",
+      "tests": [
+        {
+          "error": "upstream returned 500, retry budget exhausted",
+          "file": "t/api.test.js",
+          "name": "api > handles a 500 from upstream",
+          "status": "failed"
+        },
+        {
+          "error": "cannot read properties of undefined (reading 'lineItems')",
+          "file": "t/api.test.js",
+          "name": "api > parses the v2 receipt",
+          "status": "failed"
+        },
+        {
+          "error": "",
+          "file": "t/api.test.js",
+          "name": "api > sorts results by relevance",
+          "status": "skipped"
+        },
+        {
+          "error": "",
+          "file": "t/api.test.js",
+          "name": "api > sums line items",
+          "status": "passed"
+        },
+        {
+          "error": "",
+          "file": "t/api.test.js",
+          "name": "applies the coupon code",
+          "status": "passed"
+        },
+        {
+          "error": "",
+          "file": "t/checkout.test.js",
+          "name": "checkout > formats currency",
+          "status": "passed"
+        },
+        {
+          "error": "",
+          "file": "t/checkout.test.js",
+          "name": "checkout > renders the total",
+          "status": "passed"
+        },
+        {
+          "error": "payment webhook timed out after 2000ms",
+          "file": "t/checkout.test.js",
+          "name": "checkout > retries the payment webhook",
+          "status": "failed"
+        }
+      ],
+      "unhandledErrors": 0
+    }
+  ],
+  "scenarios": {
+    "all_broken": {
+      "markdown": "# Flake ranking\n\n5 of 5 runs were used (5 distinct tests seen).\n\nNo test both passed and failed across the usable runs, so nothing is ranked as flaky.\n\n## Not flaky, but not fine either\n\n- `t/x.test.js > case 1`: **broken** (5 failures in 5 runs)\n- `t/x.test.js > case 2`: **broken** (5 failures in 5 runs)\n- `t/x.test.js > case 3`: **broken** (5 failures in 5 runs)\n- `t/x.test.js > case 4`: **broken** (5 failures in 5 runs)\n- `t/x.test.js > case 5`: **broken** (5 failures in 5 runs)\n",
+      "moduleErrorRuns": [],
+      "ranking": [
+        {
+          "blockedBy": [
+            "bucket is broken, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "broken",
+          "coverage": 1.0,
+          "distinctErrors": 1,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 1.0,
+          "failures": 5,
+          "file": "t/x.test.js",
+          "name": "case 1",
+          "observations": 5,
+          "passes": 0,
+          "presentInLastRun": true,
+          "runsSeen": 5,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "TypeError: undefined is not a function",
+          "wilsonHigh": 1.0,
+          "wilsonLow": 0.565508505
+        },
+        {
+          "blockedBy": [
+            "bucket is broken, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "broken",
+          "coverage": 1.0,
+          "distinctErrors": 1,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 1.0,
+          "failures": 5,
+          "file": "t/x.test.js",
+          "name": "case 2",
+          "observations": 5,
+          "passes": 0,
+          "presentInLastRun": true,
+          "runsSeen": 5,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "TypeError: undefined is not a function",
+          "wilsonHigh": 1.0,
+          "wilsonLow": 0.565508505
+        },
+        {
+          "blockedBy": [
+            "bucket is broken, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "broken",
+          "coverage": 1.0,
+          "distinctErrors": 1,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 1.0,
+          "failures": 5,
+          "file": "t/x.test.js",
+          "name": "case 3",
+          "observations": 5,
+          "passes": 0,
+          "presentInLastRun": true,
+          "runsSeen": 5,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "TypeError: undefined is not a function",
+          "wilsonHigh": 1.0,
+          "wilsonLow": 0.565508505
+        },
+        {
+          "blockedBy": [
+            "bucket is broken, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "broken",
+          "coverage": 1.0,
+          "distinctErrors": 1,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 1.0,
+          "failures": 5,
+          "file": "t/x.test.js",
+          "name": "case 4",
+          "observations": 5,
+          "passes": 0,
+          "presentInLastRun": true,
+          "runsSeen": 5,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "TypeError: undefined is not a function",
+          "wilsonHigh": 1.0,
+          "wilsonLow": 0.565508505
+        },
+        {
+          "blockedBy": [
+            "bucket is broken, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "broken",
+          "coverage": 1.0,
+          "distinctErrors": 1,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 1.0,
+          "failures": 5,
+          "file": "t/x.test.js",
+          "name": "case 5",
+          "observations": 5,
+          "passes": 0,
+          "presentInLastRun": true,
+          "runsSeen": 5,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "TypeError: undefined is not a function",
+          "wilsonHigh": 1.0,
+          "wilsonLow": 0.565508505
+        }
+      ],
+      "renameCandidates": [],
+      "runStats": [
+        {
+          "failRate": 1.0,
+          "failed": 5,
+          "n": 5,
+          "passed": 0,
+          "runId": "1"
+        },
+        {
+          "failRate": 1.0,
+          "failed": 5,
+          "n": 5,
+          "passed": 0,
+          "runId": "2"
+        },
+        {
+          "failRate": 1.0,
+          "failed": 5,
+          "n": 5,
+          "passed": 0,
+          "runId": "3"
+        },
+        {
+          "failRate": 1.0,
+          "failed": 5,
+          "n": 5,
+          "passed": 0,
+          "runId": "4"
+        },
+        {
+          "failRate": 1.0,
+          "failed": 5,
+          "n": 5,
+          "passed": 0,
+          "runId": "5"
+        }
+      ],
+      "runs": {
+        "ids": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "total": 5,
+        "usable": 5,
+        "usableIds": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "summaryLine": "flakerank: 0 flaky, 5 broken, 0 eligible for quarantine, 5/5 runs used",
+      "suspectRuns": [],
+      "unreliable": false,
+      "unreliableReason": ""
+    },
+    "deleted_test": {
+      "markdown": "# Flake ranking\n\n5 of 5 runs were used (3 distinct tests seen).\n\n`score` is the lower bound of the 95% Wilson interval on the failure rate. It is deliberately low when there is little evidence: one failure in three runs scores 0.0615, fifty in a hundred and fifty scores 0.2629, and those are the same rate.\n\n| # | score  | fails | runs | rate  | bucket | quarantine | test                           |\n|---|--------|-------|------|-------|--------|------------|--------------------------------|\n| 1 | 0.1176 | 2/5   | 5/5  | 0.400 | flaky  | no         | t/x.test.js > genuinely flaky  |\n| 2 | 0.0945 | 1/2   | 2/5  | 0.500 | flaky  | no         | t/x.test.js > helper cleans up |\n\n## Flaky but not quarantined\n\n- `t/x.test.js > genuinely flaky`: score 0.1176 is below the threshold 0.2\n- `t/x.test.js > helper cleans up`: score 0.0945 is below the threshold 0.2; seen in only 2 of the usable runs; not present in the most recent usable run\n",
+      "moduleErrorRuns": [],
+      "ranking": [
+        {
+          "blockedBy": [
+            "score 0.1176 is below the threshold 0.2"
+          ],
+          "bucket": "flaky",
+          "coverage": 1.0,
+          "distinctErrors": 1,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.4,
+          "failures": 2,
+          "file": "t/x.test.js",
+          "name": "genuinely flaky",
+          "observations": 5,
+          "passes": 3,
+          "presentInLastRun": true,
+          "runsSeen": 5,
+          "score": 0.117618231,
+          "skips": 0,
+          "topError": "connection reset by peer",
+          "wilsonHigh": 0.769280068,
+          "wilsonLow": 0.117618231
+        },
+        {
+          "blockedBy": [
+            "score 0.0945 is below the threshold 0.2",
+            "seen in only 2 of the usable runs",
+            "not present in the most recent usable run"
+          ],
+          "bucket": "flaky",
+          "coverage": 0.4,
+          "distinctErrors": 1,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.5,
+          "failures": 1,
+          "file": "t/x.test.js",
+          "name": "helper cleans up",
+          "observations": 2,
+          "passes": 1,
+          "presentInLastRun": false,
+          "runsSeen": 2,
+          "score": 0.094528655,
+          "skips": 0,
+          "topError": "connection reset by peer",
+          "wilsonHigh": 0.905471345,
+          "wilsonLow": 0.094528655
+        },
+        {
+          "blockedBy": [
+            "bucket is stable, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "stable",
+          "coverage": 1.0,
+          "distinctErrors": 0,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.0,
+          "failures": 0,
+          "file": "t/x.test.js",
+          "name": "steady",
+          "observations": 5,
+          "passes": 5,
+          "presentInLastRun": true,
+          "runsSeen": 5,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "",
+          "wilsonHigh": 0.434491495,
+          "wilsonLow": 0.0
+        }
+      ],
+      "renameCandidates": [],
+      "runStats": [
+        {
+          "failRate": 0.333333333,
+          "failed": 1,
+          "n": 3,
+          "passed": 2,
+          "runId": "1"
+        },
+        {
+          "failRate": 0.333333333,
+          "failed": 1,
+          "n": 3,
+          "passed": 2,
+          "runId": "2"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "3"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "4"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "5"
+        }
+      ],
+      "runs": {
+        "ids": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "total": 5,
+        "usable": 5,
+        "usableIds": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      },
+      "summaryLine": "flakerank: 2 flaky, 0 broken, 0 eligible for quarantine, 5/5 runs used",
+      "suspectRuns": [],
+      "unreliable": false,
+      "unreliableReason": ""
+    },
+    "demo": {
+      "markdown": "# Flake ranking\n\n6 of 7 runs were used (10 distinct tests seen).\n\n`score` is the lower bound of the 95% Wilson interval on the failure rate. It is deliberately low when there is little evidence: one failure in three runs scores 0.0615, fifty in a hundred and fifty scores 0.2629, and those are the same rate.\n\n| # | score  | fails | runs | rate  | bucket | quarantine | test                                                        |\n|---|--------|-------|------|-------|--------|------------|-------------------------------------------------------------|\n| 1 | 0.4365 | 5/6   | 6/6  | 0.833 | flaky  | yes        | t/api.test.js > api > handles a 500 from upstream           |\n| 2 | 0.3000 | 4/6   | 6/6  | 0.667 | flaky  | yes        | t/checkout.test.js > checkout > retries the payment webhook |\n| 3 | 0.0615 | 1/3   | 3/6  | 0.333 | flaky  | no         | t/api.test.js > applies the coupon                          |\n| 4 | 0.0301 | 1/6   | 6/6  | 0.167 | flaky  | no         | t/checkout.test.js > checkout > formats currency            |\n\n## Not flaky, but not fine either\n\n- `t/api.test.js > api > parses the v2 receipt`: **broken** (6 failures in 6 runs)\n- `t/api.test.js > parses the v1 receipt`: **insufficient** (1 failures in 1 runs)\n- `t/api.test.js > api > sorts results by relevance`: **no_evidence** (0 failures in 0 runs)\n\n## Flaky but not quarantined\n\n- `t/api.test.js > applies the coupon`: score 0.0615 is below the threshold 0.2; not present in the most recent usable run; looks like it was renamed rather than deleted\n- `t/checkout.test.js > checkout > formats currency`: score 0.0301 is below the threshold 0.2\n\n## Runs excluded as infrastructure failures\n\n- run `4`: 7 of 7 tests failed (100.0%), against a median of 42.9% across the other 6 runs\n\n## Possible renames\n\nThese are reported, never merged. Two histories are not one history because the names look alike.\n\n- `t/api.test.js`: \"applies the coupon\" last seen in run `3`, \"applies the coupon code\" first seen in run `5` (similarity 0.872)\n",
+      "moduleErrorRuns": [],
+      "ranking": [
+        {
+          "blockedBy": [],
+          "bucket": "flaky",
+          "coverage": 1.0,
+          "distinctErrors": 1,
+          "duplicated": false,
+          "eligible": true,
+          "failureRate": 0.833333333,
+          "failures": 5,
+          "file": "t/api.test.js",
+          "name": "api > handles a 500 from upstream",
+          "observations": 6,
+          "passes": 1,
+          "presentInLastRun": true,
+          "runsSeen": 6,
+          "score": 0.436490563,
+          "skips": 0,
+          "topError": "upstream returned 500, retry budget exhausted",
+          "wilsonHigh": 0.969947414,
+          "wilsonLow": 0.436490563
+        },
+        {
+          "blockedBy": [],
+          "bucket": "flaky",
+          "coverage": 1.0,
+          "distinctErrors": 1,
+          "duplicated": false,
+          "eligible": true,
+          "failureRate": 0.666666667,
+          "failures": 4,
+          "file": "t/checkout.test.js",
+          "name": "checkout > retries the payment webhook",
+          "observations": 6,
+          "passes": 2,
+          "presentInLastRun": true,
+          "runsSeen": 6,
+          "score": 0.299988321,
+          "skips": 0,
+          "topError": "payment webhook timed out after 2000ms",
+          "wilsonHigh": 0.903230667,
+          "wilsonLow": 0.299988321
+        },
+        {
+          "blockedBy": [
+            "score 0.0615 is below the threshold 0.2",
+            "not present in the most recent usable run",
+            "looks like it was renamed rather than deleted"
+          ],
+          "bucket": "flaky",
+          "coverage": 0.5,
+          "distinctErrors": 1,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.333333333,
+          "failures": 1,
+          "file": "t/api.test.js",
+          "name": "applies the coupon",
+          "observations": 3,
+          "passes": 2,
+          "presentInLastRun": false,
+          "runsSeen": 3,
+          "score": 0.061490315,
+          "skips": 0,
+          "topError": "coupon service returned a stale total",
+          "wilsonHigh": 0.792345045,
+          "wilsonLow": 0.061490315
+        },
+        {
+          "blockedBy": [
+            "score 0.0301 is below the threshold 0.2"
+          ],
+          "bucket": "flaky",
+          "coverage": 1.0,
+          "distinctErrors": 1,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.166666667,
+          "failures": 1,
+          "file": "t/checkout.test.js",
+          "name": "checkout > formats currency",
+          "observations": 6,
+          "passes": 5,
+          "presentInLastRun": true,
+          "runsSeen": 6,
+          "score": 0.030052586,
+          "skips": 0,
+          "topError": "locale data was not loaded yet",
+          "wilsonHigh": 0.563509437,
+          "wilsonLow": 0.030052586
+        },
+        {
+          "blockedBy": [
+            "bucket is broken, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "broken",
+          "coverage": 1.0,
+          "distinctErrors": 1,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 1.0,
+          "failures": 6,
+          "file": "t/api.test.js",
+          "name": "api > parses the v2 receipt",
+          "observations": 6,
+          "passes": 0,
+          "presentInLastRun": true,
+          "runsSeen": 6,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "cannot read properties of undefined (reading 'lineItems')",
+          "wilsonHigh": 1.0,
+          "wilsonLow": 0.609656966
+        },
+        {
+          "blockedBy": [
+            "bucket is insufficient, not flaky",
+            "score 0.0000 is below the threshold 0.2",
+            "seen in only 1 of the usable runs",
+            "not present in the most recent usable run"
+          ],
+          "bucket": "insufficient",
+          "coverage": 0.166666667,
+          "distinctErrors": 1,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 1.0,
+          "failures": 1,
+          "file": "t/api.test.js",
+          "name": "parses the v1 receipt",
+          "observations": 1,
+          "passes": 0,
+          "presentInLastRun": false,
+          "runsSeen": 1,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "v1 receipts are no longer supported",
+          "wilsonHigh": 1.0,
+          "wilsonLow": 0.206543291
+        },
+        {
+          "blockedBy": [
+            "bucket is no_evidence, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "no_evidence",
+          "coverage": 1.0,
+          "distinctErrors": 0,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.0,
+          "failures": 0,
+          "file": "t/api.test.js",
+          "name": "api > sorts results by relevance",
+          "observations": 0,
+          "passes": 0,
+          "presentInLastRun": true,
+          "runsSeen": 6,
+          "score": 0.0,
+          "skips": 6,
+          "topError": "",
+          "wilsonHigh": 1.0,
+          "wilsonLow": 0.0
+        },
+        {
+          "blockedBy": [
+            "bucket is stable, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "stable",
+          "coverage": 1.0,
+          "distinctErrors": 0,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.0,
+          "failures": 0,
+          "file": "t/api.test.js",
+          "name": "api > sums line items",
+          "observations": 6,
+          "passes": 6,
+          "presentInLastRun": true,
+          "runsSeen": 6,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "",
+          "wilsonHigh": 0.390343034,
+          "wilsonLow": 0.0
+        },
+        {
+          "blockedBy": [
+            "bucket is stable, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "stable",
+          "coverage": 1.0,
+          "distinctErrors": 0,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.0,
+          "failures": 0,
+          "file": "t/checkout.test.js",
+          "name": "checkout > renders the total",
+          "observations": 6,
+          "passes": 6,
+          "presentInLastRun": true,
+          "runsSeen": 6,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "",
+          "wilsonHigh": 0.390343034,
+          "wilsonLow": 0.0
+        },
+        {
+          "blockedBy": [
+            "bucket is stable, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "stable",
+          "coverage": 0.5,
+          "distinctErrors": 0,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.0,
+          "failures": 0,
+          "file": "t/api.test.js",
+          "name": "applies the coupon code",
+          "observations": 3,
+          "passes": 3,
+          "presentInLastRun": true,
+          "runsSeen": 3,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "",
+          "wilsonHigh": 0.56150608,
+          "wilsonLow": 0.0
+        }
+      ],
+      "renameCandidates": [
+        {
+          "appeared": "applies the coupon code",
+          "appearedAtRun": "5",
+          "disappeared": "applies the coupon",
+          "file": "t/api.test.js",
+          "lastSeenRun": "3",
+          "similarity": 0.871794872
+        }
+      ],
+      "runStats": [
+        {
+          "failRate": 0.375,
+          "failed": 3,
+          "n": 8,
+          "passed": 5,
+          "runId": "1"
+        },
+        {
+          "failRate": 0.571428571,
+          "failed": 4,
+          "n": 7,
+          "passed": 3,
+          "runId": "2"
+        },
+        {
+          "failRate": 0.285714286,
+          "failed": 2,
+          "n": 7,
+          "passed": 5,
+          "runId": "3"
+        },
+        {
+          "failRate": 1.0,
+          "failed": 7,
+          "n": 7,
+          "passed": 0,
+          "runId": "4"
+        },
+        {
+          "failRate": 0.428571429,
+          "failed": 3,
+          "n": 7,
+          "passed": 4,
+          "runId": "5"
+        },
+        {
+          "failRate": 0.428571429,
+          "failed": 3,
+          "n": 7,
+          "passed": 4,
+          "runId": "6"
+        },
+        {
+          "failRate": 0.428571429,
+          "failed": 3,
+          "n": 7,
+          "passed": 4,
+          "runId": "7"
+        }
+      ],
+      "runs": {
+        "ids": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "total": 7,
+        "usable": 6,
+        "usableIds": [
+          "1",
+          "2",
+          "3",
+          "5",
+          "6",
+          "7"
+        ]
+      },
+      "summaryLine": "flakerank: 4 flaky, 1 broken, 2 eligible for quarantine, 6/7 runs used",
+      "suspectRuns": [
+        {
+          "reasons": [
+            "7 of 7 tests failed (100.0%), against a median of 42.9% across the other 6 runs"
+          ],
+          "runId": "4"
+        }
+      ],
+      "unreliable": false,
+      "unreliableReason": ""
+    },
+    "duplicate_names": {
+      "markdown": "# Flake ranking\n\n6 of 6 runs were used (2 distinct tests seen).\n\n`score` is the lower bound of the 95% Wilson interval on the failure rate. It is deliberately low when there is little evidence: one failure in three runs scores 0.0615, fifty in a hundred and fifty scores 0.2629, and those are the same rate.\n\n| # | score  | fails | runs | rate  | bucket | quarantine | test                    |\n|---|--------|-------|------|-------|--------|------------|-------------------------|\n| 1 | 0.3000 | 4/6   | 6/6  | 0.667 | flaky  | no         | t/x.test.js > same name |\n\n## Names that are not unique\n\nTwo tests in one file answered to the same full name in at least one run. They are counted as one identity, and no patch can tell them apart.\n\n- `t/x.test.js > same name`\n\n## Flaky but not quarantined\n\n- `t/x.test.js > same name`: the same full name appears more than once in a run\n",
+      "moduleErrorRuns": [],
+      "ranking": [
+        {
+          "blockedBy": [
+            "the same full name appears more than once in a run"
+          ],
+          "bucket": "flaky",
+          "coverage": 1.0,
+          "distinctErrors": 1,
+          "duplicated": true,
+          "eligible": false,
+          "failureRate": 0.666666667,
+          "failures": 4,
+          "file": "t/x.test.js",
+          "name": "same name",
+          "observations": 6,
+          "passes": 2,
+          "presentInLastRun": true,
+          "runsSeen": 6,
+          "score": 0.299988321,
+          "skips": 0,
+          "topError": "connection reset by peer",
+          "wilsonHigh": 0.903230667,
+          "wilsonLow": 0.299988321
+        },
+        {
+          "blockedBy": [
+            "bucket is stable, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "stable",
+          "coverage": 1.0,
+          "distinctErrors": 0,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.0,
+          "failures": 0,
+          "file": "t/x.test.js",
+          "name": "unique",
+          "observations": 6,
+          "passes": 6,
+          "presentInLastRun": true,
+          "runsSeen": 6,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "",
+          "wilsonHigh": 0.390343034,
+          "wilsonLow": 0.0
+        }
+      ],
+      "renameCandidates": [],
+      "runStats": [
+        {
+          "failRate": 0.333333333,
+          "failed": 1,
+          "n": 3,
+          "passed": 2,
+          "runId": "1"
+        },
+        {
+          "failRate": 0.333333333,
+          "failed": 1,
+          "n": 3,
+          "passed": 2,
+          "runId": "2"
+        },
+        {
+          "failRate": 0.333333333,
+          "failed": 1,
+          "n": 3,
+          "passed": 2,
+          "runId": "3"
+        },
+        {
+          "failRate": 0.333333333,
+          "failed": 1,
+          "n": 3,
+          "passed": 2,
+          "runId": "4"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 3,
+          "passed": 3,
+          "runId": "5"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 3,
+          "passed": 3,
+          "runId": "6"
+        }
+      ],
+      "runs": {
+        "ids": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "total": 6,
+        "usable": 6,
+        "usableIds": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      },
+      "summaryLine": "flakerank: 1 flaky, 0 broken, 0 eligible for quarantine, 6/6 runs used",
+      "suspectRuns": [],
+      "unreliable": false,
+      "unreliableReason": ""
+    },
+    "evidence_150runs": {
+      "markdown": "# Flake ranking\n\n150 of 150 runs were used (2 distinct tests seen).\n\n`score` is the lower bound of the 95% Wilson interval on the failure rate. It is deliberately low when there is little evidence: one failure in three runs scores 0.0615, fifty in a hundred and fifty scores 0.2629, and those are the same rate.\n\n| # | score  | fails  | runs    | rate  | bucket | quarantine | test                                       |\n|---|--------|--------|---------|-------|--------|------------|--------------------------------------------|\n| 1 | 0.2629 | 50/150 | 150/150 | 0.333 | flaky  | yes        | t/a.test.js > fifty in a hundred and fifty |\n",
+      "moduleErrorRuns": [],
+      "ranking": [
+        {
+          "blockedBy": [],
+          "bucket": "flaky",
+          "coverage": 1.0,
+          "distinctErrors": 1,
+          "duplicated": false,
+          "eligible": true,
+          "failureRate": 0.333333333,
+          "failures": 50,
+          "file": "t/a.test.js",
+          "name": "fifty in a hundred and fifty",
+          "observations": 150,
+          "passes": 100,
+          "presentInLastRun": true,
+          "runsSeen": 150,
+          "score": 0.262886457,
+          "skips": 0,
+          "topError": "connection reset by peer",
+          "wilsonHigh": 0.412103923,
+          "wilsonLow": 0.262886457
+        },
+        {
+          "blockedBy": [
+            "bucket is stable, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "stable",
+          "coverage": 1.0,
+          "distinctErrors": 0,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.0,
+          "failures": 0,
+          "file": "t/a.test.js",
+          "name": "steady",
+          "observations": 150,
+          "passes": 150,
+          "presentInLastRun": true,
+          "runsSeen": 150,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "",
+          "wilsonHigh": 0.024971139,
+          "wilsonLow": 0.0
+        }
+      ],
+      "renameCandidates": [],
+      "runStats": [
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "1"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "2"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "3"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "4"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "5"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "6"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "7"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "8"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "9"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "10"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "11"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "12"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "13"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "14"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "15"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "16"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "17"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "18"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "19"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "20"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "21"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "22"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "23"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "24"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "25"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "26"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "27"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "28"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "29"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "30"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "31"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "32"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "33"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "34"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "35"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "36"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "37"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "38"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "39"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "40"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "41"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "42"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "43"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "44"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "45"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "46"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "47"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "48"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "49"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "50"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "51"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "52"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "53"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "54"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "55"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "56"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "57"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "58"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "59"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "60"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "61"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "62"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "63"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "64"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "65"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "66"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "67"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "68"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "69"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "70"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "71"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "72"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "73"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "74"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "75"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "76"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "77"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "78"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "79"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "80"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "81"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "82"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "83"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "84"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "85"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "86"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "87"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "88"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "89"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "90"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "91"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "92"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "93"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "94"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "95"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "96"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "97"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "98"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "99"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "100"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "101"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "102"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "103"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "104"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "105"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "106"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "107"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "108"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "109"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "110"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "111"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "112"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "113"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "114"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "115"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "116"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "117"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "118"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "119"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "120"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "121"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "122"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "123"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "124"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "125"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "126"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "127"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "128"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "129"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "130"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "131"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "132"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "133"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "134"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "135"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "136"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "137"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "138"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "139"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "140"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "141"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "142"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "143"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "144"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "145"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "146"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "147"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "148"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "149"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "150"
+        }
+      ],
+      "runs": {
+        "ids": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "23",
+          "24",
+          "25",
+          "26",
+          "27",
+          "28",
+          "29",
+          "30",
+          "31",
+          "32",
+          "33",
+          "34",
+          "35",
+          "36",
+          "37",
+          "38",
+          "39",
+          "40",
+          "41",
+          "42",
+          "43",
+          "44",
+          "45",
+          "46",
+          "47",
+          "48",
+          "49",
+          "50",
+          "51",
+          "52",
+          "53",
+          "54",
+          "55",
+          "56",
+          "57",
+          "58",
+          "59",
+          "60",
+          "61",
+          "62",
+          "63",
+          "64",
+          "65",
+          "66",
+          "67",
+          "68",
+          "69",
+          "70",
+          "71",
+          "72",
+          "73",
+          "74",
+          "75",
+          "76",
+          "77",
+          "78",
+          "79",
+          "80",
+          "81",
+          "82",
+          "83",
+          "84",
+          "85",
+          "86",
+          "87",
+          "88",
+          "89",
+          "90",
+          "91",
+          "92",
+          "93",
+          "94",
+          "95",
+          "96",
+          "97",
+          "98",
+          "99",
+          "100",
+          "101",
+          "102",
+          "103",
+          "104",
+          "105",
+          "106",
+          "107",
+          "108",
+          "109",
+          "110",
+          "111",
+          "112",
+          "113",
+          "114",
+          "115",
+          "116",
+          "117",
+          "118",
+          "119",
+          "120",
+          "121",
+          "122",
+          "123",
+          "124",
+          "125",
+          "126",
+          "127",
+          "128",
+          "129",
+          "130",
+          "131",
+          "132",
+          "133",
+          "134",
+          "135",
+          "136",
+          "137",
+          "138",
+          "139",
+          "140",
+          "141",
+          "142",
+          "143",
+          "144",
+          "145",
+          "146",
+          "147",
+          "148",
+          "149",
+          "150"
+        ],
+        "total": 150,
+        "usable": 150,
+        "usableIds": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "23",
+          "24",
+          "25",
+          "26",
+          "27",
+          "28",
+          "29",
+          "30",
+          "31",
+          "32",
+          "33",
+          "34",
+          "35",
+          "36",
+          "37",
+          "38",
+          "39",
+          "40",
+          "41",
+          "42",
+          "43",
+          "44",
+          "45",
+          "46",
+          "47",
+          "48",
+          "49",
+          "50",
+          "51",
+          "52",
+          "53",
+          "54",
+          "55",
+          "56",
+          "57",
+          "58",
+          "59",
+          "60",
+          "61",
+          "62",
+          "63",
+          "64",
+          "65",
+          "66",
+          "67",
+          "68",
+          "69",
+          "70",
+          "71",
+          "72",
+          "73",
+          "74",
+          "75",
+          "76",
+          "77",
+          "78",
+          "79",
+          "80",
+          "81",
+          "82",
+          "83",
+          "84",
+          "85",
+          "86",
+          "87",
+          "88",
+          "89",
+          "90",
+          "91",
+          "92",
+          "93",
+          "94",
+          "95",
+          "96",
+          "97",
+          "98",
+          "99",
+          "100",
+          "101",
+          "102",
+          "103",
+          "104",
+          "105",
+          "106",
+          "107",
+          "108",
+          "109",
+          "110",
+          "111",
+          "112",
+          "113",
+          "114",
+          "115",
+          "116",
+          "117",
+          "118",
+          "119",
+          "120",
+          "121",
+          "122",
+          "123",
+          "124",
+          "125",
+          "126",
+          "127",
+          "128",
+          "129",
+          "130",
+          "131",
+          "132",
+          "133",
+          "134",
+          "135",
+          "136",
+          "137",
+          "138",
+          "139",
+          "140",
+          "141",
+          "142",
+          "143",
+          "144",
+          "145",
+          "146",
+          "147",
+          "148",
+          "149",
+          "150"
+        ]
+      },
+      "summaryLine": "flakerank: 1 flaky, 0 broken, 1 eligible for quarantine, 150/150 runs used",
+      "suspectRuns": [],
+      "unreliable": false,
+      "unreliableReason": ""
+    },
+    "evidence_3runs": {
+      "markdown": "# Flake ranking\n\n3 of 3 runs were used (2 distinct tests seen).\n\n`score` is the lower bound of the 95% Wilson interval on the failure rate. It is deliberately low when there is little evidence: one failure in three runs scores 0.0615, fifty in a hundred and fifty scores 0.2629, and those are the same rate.\n\n| # | score  | fails | runs | rate  | bucket | quarantine | test                       |\n|---|--------|-------|------|-------|--------|------------|----------------------------|\n| 1 | 0.0615 | 1/3   | 3/3  | 0.333 | flaky  | no         | t/a.test.js > one in three |\n\n## Flaky but not quarantined\n\n- `t/a.test.js > one in three`: score 0.0615 is below the threshold 0.2\n",
+      "moduleErrorRuns": [],
+      "ranking": [
+        {
+          "blockedBy": [
+            "score 0.0615 is below the threshold 0.2"
+          ],
+          "bucket": "flaky",
+          "coverage": 1.0,
+          "distinctErrors": 1,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.333333333,
+          "failures": 1,
+          "file": "t/a.test.js",
+          "name": "one in three",
+          "observations": 3,
+          "passes": 2,
+          "presentInLastRun": true,
+          "runsSeen": 3,
+          "score": 0.061490315,
+          "skips": 0,
+          "topError": "connection reset by peer",
+          "wilsonHigh": 0.792345045,
+          "wilsonLow": 0.061490315
+        },
+        {
+          "blockedBy": [
+            "bucket is stable, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "stable",
+          "coverage": 1.0,
+          "distinctErrors": 0,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.0,
+          "failures": 0,
+          "file": "t/a.test.js",
+          "name": "steady",
+          "observations": 3,
+          "passes": 3,
+          "presentInLastRun": true,
+          "runsSeen": 3,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "",
+          "wilsonHigh": 0.56150608,
+          "wilsonLow": 0.0
+        }
+      ],
+      "renameCandidates": [],
+      "runStats": [
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "1"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "2"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "3"
+        }
+      ],
+      "runs": {
+        "ids": [
+          "1",
+          "2",
+          "3"
+        ],
+        "total": 3,
+        "usable": 3,
+        "usableIds": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "summaryLine": "flakerank: 1 flaky, 0 broken, 0 eligible for quarantine, 3/3 runs used",
+      "suspectRuns": [],
+      "unreliable": false,
+      "unreliableReason": ""
+    },
+    "infra_outlier": {
+      "markdown": "# Flake ranking\n\n5 of 6 runs were used (6 distinct tests seen).\n\n`score` is the lower bound of the 95% Wilson interval on the failure rate. It is deliberately low when there is little evidence: one failure in three runs scores 0.0615, fifty in a hundred and fifty scores 0.2629, and those are the same rate.\n\n| # | score  | fails | runs | rate  | bucket | quarantine | test                  |\n|---|--------|-------|------|-------|--------|------------|-----------------------|\n| 1 | 0.1176 | 2/5   | 5/5  | 0.400 | flaky  | no         | t/x.test.js > charlie |\n\n## Flaky but not quarantined\n\n- `t/x.test.js > charlie`: score 0.1176 is below the threshold 0.2\n\n## Runs excluded as infrastructure failures\n\n- run `4`: 6 of 6 tests failed (100.0%), against a median of 0.0% across the other 5 runs\n",
+      "moduleErrorRuns": [],
+      "ranking": [
+        {
+          "blockedBy": [
+            "score 0.1176 is below the threshold 0.2"
+          ],
+          "bucket": "flaky",
+          "coverage": 1.0,
+          "distinctErrors": 1,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.4,
+          "failures": 2,
+          "file": "t/x.test.js",
+          "name": "charlie",
+          "observations": 5,
+          "passes": 3,
+          "presentInLastRun": true,
+          "runsSeen": 5,
+          "score": 0.117618231,
+          "skips": 0,
+          "topError": "connection reset by peer",
+          "wilsonHigh": 0.769280068,
+          "wilsonLow": 0.117618231
+        },
+        {
+          "blockedBy": [
+            "bucket is stable, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "stable",
+          "coverage": 1.0,
+          "distinctErrors": 0,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.0,
+          "failures": 0,
+          "file": "t/x.test.js",
+          "name": "alpha",
+          "observations": 5,
+          "passes": 5,
+          "presentInLastRun": true,
+          "runsSeen": 5,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "",
+          "wilsonHigh": 0.434491495,
+          "wilsonLow": 0.0
+        },
+        {
+          "blockedBy": [
+            "bucket is stable, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "stable",
+          "coverage": 1.0,
+          "distinctErrors": 0,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.0,
+          "failures": 0,
+          "file": "t/x.test.js",
+          "name": "bravo",
+          "observations": 5,
+          "passes": 5,
+          "presentInLastRun": true,
+          "runsSeen": 5,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "",
+          "wilsonHigh": 0.434491495,
+          "wilsonLow": 0.0
+        },
+        {
+          "blockedBy": [
+            "bucket is stable, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "stable",
+          "coverage": 1.0,
+          "distinctErrors": 0,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.0,
+          "failures": 0,
+          "file": "t/x.test.js",
+          "name": "delta",
+          "observations": 5,
+          "passes": 5,
+          "presentInLastRun": true,
+          "runsSeen": 5,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "",
+          "wilsonHigh": 0.434491495,
+          "wilsonLow": 0.0
+        },
+        {
+          "blockedBy": [
+            "bucket is stable, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "stable",
+          "coverage": 1.0,
+          "distinctErrors": 0,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.0,
+          "failures": 0,
+          "file": "t/x.test.js",
+          "name": "echo",
+          "observations": 5,
+          "passes": 5,
+          "presentInLastRun": true,
+          "runsSeen": 5,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "",
+          "wilsonHigh": 0.434491495,
+          "wilsonLow": 0.0
+        },
+        {
+          "blockedBy": [
+            "bucket is stable, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "stable",
+          "coverage": 1.0,
+          "distinctErrors": 0,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.0,
+          "failures": 0,
+          "file": "t/x.test.js",
+          "name": "foxtrot",
+          "observations": 5,
+          "passes": 5,
+          "presentInLastRun": true,
+          "runsSeen": 5,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "",
+          "wilsonHigh": 0.434491495,
+          "wilsonLow": 0.0
+        }
+      ],
+      "renameCandidates": [],
+      "runStats": [
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 6,
+          "passed": 6,
+          "runId": "1"
+        },
+        {
+          "failRate": 0.166666667,
+          "failed": 1,
+          "n": 6,
+          "passed": 5,
+          "runId": "2"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 6,
+          "passed": 6,
+          "runId": "3"
+        },
+        {
+          "failRate": 1.0,
+          "failed": 6,
+          "n": 6,
+          "passed": 0,
+          "runId": "4"
+        },
+        {
+          "failRate": 0.166666667,
+          "failed": 1,
+          "n": 6,
+          "passed": 5,
+          "runId": "5"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 6,
+          "passed": 6,
+          "runId": "6"
+        }
+      ],
+      "runs": {
+        "ids": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "total": 6,
+        "usable": 5,
+        "usableIds": [
+          "1",
+          "2",
+          "3",
+          "5",
+          "6"
+        ]
+      },
+      "summaryLine": "flakerank: 1 flaky, 0 broken, 0 eligible for quarantine, 5/6 runs used",
+      "suspectRuns": [
+        {
+          "reasons": [
+            "6 of 6 tests failed (100.0%), against a median of 0.0% across the other 5 runs"
+          ],
+          "runId": "4"
+        }
+      ],
+      "unreliable": false,
+      "unreliableReason": ""
+    },
+    "interrupted": {
+      "markdown": "# Flake ranking\n\n3 of 4 runs were used (5 distinct tests seen).\n\nNo test both passed and failed across the usable runs, so nothing is ranked as flaky.\n\n## Runs excluded as infrastructure failures\n\n- run `3`: run reported status=interrupted\n",
+      "moduleErrorRuns": [],
+      "ranking": [
+        {
+          "blockedBy": [
+            "bucket is stable, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "stable",
+          "coverage": 1.0,
+          "distinctErrors": 0,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.0,
+          "failures": 0,
+          "file": "t/x.test.js",
+          "name": "fifth",
+          "observations": 3,
+          "passes": 3,
+          "presentInLastRun": true,
+          "runsSeen": 3,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "",
+          "wilsonHigh": 0.56150608,
+          "wilsonLow": 0.0
+        },
+        {
+          "blockedBy": [
+            "bucket is stable, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "stable",
+          "coverage": 1.0,
+          "distinctErrors": 0,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.0,
+          "failures": 0,
+          "file": "t/x.test.js",
+          "name": "first",
+          "observations": 3,
+          "passes": 3,
+          "presentInLastRun": true,
+          "runsSeen": 3,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "",
+          "wilsonHigh": 0.56150608,
+          "wilsonLow": 0.0
+        },
+        {
+          "blockedBy": [
+            "bucket is stable, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "stable",
+          "coverage": 1.0,
+          "distinctErrors": 0,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.0,
+          "failures": 0,
+          "file": "t/x.test.js",
+          "name": "fourth",
+          "observations": 3,
+          "passes": 3,
+          "presentInLastRun": true,
+          "runsSeen": 3,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "",
+          "wilsonHigh": 0.56150608,
+          "wilsonLow": 0.0
+        },
+        {
+          "blockedBy": [
+            "bucket is stable, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "stable",
+          "coverage": 1.0,
+          "distinctErrors": 0,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.0,
+          "failures": 0,
+          "file": "t/x.test.js",
+          "name": "second",
+          "observations": 3,
+          "passes": 3,
+          "presentInLastRun": true,
+          "runsSeen": 3,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "",
+          "wilsonHigh": 0.56150608,
+          "wilsonLow": 0.0
+        },
+        {
+          "blockedBy": [
+            "bucket is stable, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "stable",
+          "coverage": 1.0,
+          "distinctErrors": 0,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.0,
+          "failures": 0,
+          "file": "t/x.test.js",
+          "name": "third",
+          "observations": 3,
+          "passes": 3,
+          "presentInLastRun": true,
+          "runsSeen": 3,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "",
+          "wilsonHigh": 0.56150608,
+          "wilsonLow": 0.0
+        }
+      ],
+      "renameCandidates": [],
+      "runStats": [
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 5,
+          "passed": 5,
+          "runId": "1"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 5,
+          "passed": 5,
+          "runId": "2"
+        },
+        {
+          "failRate": 0.5,
+          "failed": 1,
+          "n": 2,
+          "passed": 1,
+          "runId": "3"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 5,
+          "passed": 5,
+          "runId": "4"
+        }
+      ],
+      "runs": {
+        "ids": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "total": 4,
+        "usable": 3,
+        "usableIds": [
+          "1",
+          "2",
+          "4"
+        ]
+      },
+      "summaryLine": "flakerank: 0 flaky, 0 broken, 0 eligible for quarantine, 3/4 runs used",
+      "suspectRuns": [
+        {
+          "reasons": [
+            "run reported status=interrupted"
+          ],
+          "runId": "3"
+        }
+      ],
+      "unreliable": false,
+      "unreliableReason": ""
+    },
+    "module_error": {
+      "markdown": "# Flake ranking\n\n4 of 4 runs were used (4 distinct tests seen).\n\n`score` is the lower bound of the 95% Wilson interval on the failure rate. It is deliberately low when there is little evidence: one failure in three runs scores 0.0615, fifty in a hundred and fifty scores 0.2629, and those are the same rate.\n\n| # | score  | fails | runs | rate  | bucket | quarantine | test                  |\n|---|--------|-------|------|-------|--------|------------|-----------------------|\n| 1 | 0.0615 | 1/3   | 3/4  | 0.333 | flaky  | no         | t/b.test.js > charlie |\n\n## Flaky but not quarantined\n\n- `t/b.test.js > charlie`: score 0.0615 is below the threshold 0.2\n\n## Runs where a test file failed to load\n\nTests in these files produced no result at all. Absence is not a pass, so they are simply missing from those runs.\n\n- run `3`: t/b.test.js\n",
+      "moduleErrorRuns": [
+        {
+          "files": [
+            "t/b.test.js"
+          ],
+          "runId": "3"
+        }
+      ],
+      "ranking": [
+        {
+          "blockedBy": [
+            "score 0.0615 is below the threshold 0.2"
+          ],
+          "bucket": "flaky",
+          "coverage": 0.75,
+          "distinctErrors": 1,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.333333333,
+          "failures": 1,
+          "file": "t/b.test.js",
+          "name": "charlie",
+          "observations": 3,
+          "passes": 2,
+          "presentInLastRun": true,
+          "runsSeen": 3,
+          "score": 0.061490315,
+          "skips": 0,
+          "topError": "connection reset by peer",
+          "wilsonHigh": 0.792345045,
+          "wilsonLow": 0.061490315
+        },
+        {
+          "blockedBy": [
+            "bucket is stable, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "stable",
+          "coverage": 1.0,
+          "distinctErrors": 0,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.0,
+          "failures": 0,
+          "file": "t/a.test.js",
+          "name": "alpha",
+          "observations": 4,
+          "passes": 4,
+          "presentInLastRun": true,
+          "runsSeen": 4,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "",
+          "wilsonHigh": 0.48990002,
+          "wilsonLow": 0.0
+        },
+        {
+          "blockedBy": [
+            "bucket is stable, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "stable",
+          "coverage": 1.0,
+          "distinctErrors": 0,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.0,
+          "failures": 0,
+          "file": "t/a.test.js",
+          "name": "bravo",
+          "observations": 4,
+          "passes": 4,
+          "presentInLastRun": true,
+          "runsSeen": 4,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "",
+          "wilsonHigh": 0.48990002,
+          "wilsonLow": 0.0
+        },
+        {
+          "blockedBy": [
+            "bucket is stable, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "stable",
+          "coverage": 0.75,
+          "distinctErrors": 0,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.0,
+          "failures": 0,
+          "file": "t/b.test.js",
+          "name": "delta",
+          "observations": 3,
+          "passes": 3,
+          "presentInLastRun": true,
+          "runsSeen": 3,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "",
+          "wilsonHigh": 0.56150608,
+          "wilsonLow": 0.0
+        }
+      ],
+      "renameCandidates": [],
+      "runStats": [
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 4,
+          "passed": 4,
+          "runId": "1"
+        },
+        {
+          "failRate": 0.25,
+          "failed": 1,
+          "n": 4,
+          "passed": 3,
+          "runId": "2"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 2,
+          "passed": 2,
+          "runId": "3"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 4,
+          "passed": 4,
+          "runId": "4"
+        }
+      ],
+      "runs": {
+        "ids": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "total": 4,
+        "usable": 4,
+        "usableIds": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "summaryLine": "flakerank: 1 flaky, 0 broken, 0 eligible for quarantine, 4/4 runs used",
+      "suspectRuns": [],
+      "unreliable": false,
+      "unreliableReason": ""
+    },
+    "same_name_two_files": {
+      "markdown": "# Flake ranking\n\n6 of 6 runs were used (4 distinct tests seen).\n\n`score` is the lower bound of the 95% Wilson interval on the failure rate. It is deliberately low when there is little evidence: one failure in three runs scores 0.0615, fifty in a hundred and fifty scores 0.2629, and those are the same rate.\n\n| # | score  | fails | runs | rate  | bucket | quarantine | test                  |\n|---|--------|-------|------|-------|--------|------------|-----------------------|\n| 1 | 0.3000 | 4/6   | 6/6  | 0.667 | flaky  | yes        | t/a.test.js > renders |\n",
+      "moduleErrorRuns": [],
+      "ranking": [
+        {
+          "blockedBy": [],
+          "bucket": "flaky",
+          "coverage": 1.0,
+          "distinctErrors": 1,
+          "duplicated": false,
+          "eligible": true,
+          "failureRate": 0.666666667,
+          "failures": 4,
+          "file": "t/a.test.js",
+          "name": "renders",
+          "observations": 6,
+          "passes": 2,
+          "presentInLastRun": true,
+          "runsSeen": 6,
+          "score": 0.299988321,
+          "skips": 0,
+          "topError": "connection reset by peer",
+          "wilsonHigh": 0.903230667,
+          "wilsonLow": 0.299988321
+        },
+        {
+          "blockedBy": [
+            "bucket is stable, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "stable",
+          "coverage": 1.0,
+          "distinctErrors": 0,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.0,
+          "failures": 0,
+          "file": "t/a.test.js",
+          "name": "other",
+          "observations": 6,
+          "passes": 6,
+          "presentInLastRun": true,
+          "runsSeen": 6,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "",
+          "wilsonHigh": 0.390343034,
+          "wilsonLow": 0.0
+        },
+        {
+          "blockedBy": [
+            "bucket is stable, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "stable",
+          "coverage": 1.0,
+          "distinctErrors": 0,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.0,
+          "failures": 0,
+          "file": "t/b.test.js",
+          "name": "other",
+          "observations": 6,
+          "passes": 6,
+          "presentInLastRun": true,
+          "runsSeen": 6,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "",
+          "wilsonHigh": 0.390343034,
+          "wilsonLow": 0.0
+        },
+        {
+          "blockedBy": [
+            "bucket is stable, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "stable",
+          "coverage": 1.0,
+          "distinctErrors": 0,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.0,
+          "failures": 0,
+          "file": "t/b.test.js",
+          "name": "renders",
+          "observations": 6,
+          "passes": 6,
+          "presentInLastRun": true,
+          "runsSeen": 6,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "",
+          "wilsonHigh": 0.390343034,
+          "wilsonLow": 0.0
+        }
+      ],
+      "renameCandidates": [],
+      "runStats": [
+        {
+          "failRate": 0.25,
+          "failed": 1,
+          "n": 4,
+          "passed": 3,
+          "runId": "1"
+        },
+        {
+          "failRate": 0.25,
+          "failed": 1,
+          "n": 4,
+          "passed": 3,
+          "runId": "2"
+        },
+        {
+          "failRate": 0.25,
+          "failed": 1,
+          "n": 4,
+          "passed": 3,
+          "runId": "3"
+        },
+        {
+          "failRate": 0.25,
+          "failed": 1,
+          "n": 4,
+          "passed": 3,
+          "runId": "4"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 4,
+          "passed": 4,
+          "runId": "5"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 4,
+          "passed": 4,
+          "runId": "6"
+        }
+      ],
+      "runs": {
+        "ids": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "total": 6,
+        "usable": 6,
+        "usableIds": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6"
+        ]
+      },
+      "summaryLine": "flakerank: 1 flaky, 0 broken, 1 eligible for quarantine, 6/6 runs used",
+      "suspectRuns": [],
+      "unreliable": false,
+      "unreliableReason": ""
+    },
+    "single_run": {
+      "markdown": "# Flake ranking\n\n1 of 1 runs were used (4 distinct tests seen).\n\nNo test both passed and failed across the usable runs, so nothing is ranked as flaky.\n\n## Not flaky, but not fine either\n\n- `t/x.test.js > fails`: **insufficient** (1 failures in 1 runs)\n- `t/x.test.js > fails too`: **insufficient** (1 failures in 1 runs)\n",
+      "moduleErrorRuns": [],
+      "ranking": [
+        {
+          "blockedBy": [
+            "bucket is insufficient, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "insufficient",
+          "coverage": 1.0,
+          "distinctErrors": 1,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 1.0,
+          "failures": 1,
+          "file": "t/x.test.js",
+          "name": "fails",
+          "observations": 1,
+          "passes": 0,
+          "presentInLastRun": true,
+          "runsSeen": 1,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "connection reset by peer",
+          "wilsonHigh": 1.0,
+          "wilsonLow": 0.206543291
+        },
+        {
+          "blockedBy": [
+            "bucket is insufficient, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "insufficient",
+          "coverage": 1.0,
+          "distinctErrors": 1,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 1.0,
+          "failures": 1,
+          "file": "t/x.test.js",
+          "name": "fails too",
+          "observations": 1,
+          "passes": 0,
+          "presentInLastRun": true,
+          "runsSeen": 1,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "TypeError: undefined is not a function",
+          "wilsonHigh": 1.0,
+          "wilsonLow": 0.206543291
+        },
+        {
+          "blockedBy": [
+            "bucket is stable, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "stable",
+          "coverage": 1.0,
+          "distinctErrors": 0,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.0,
+          "failures": 0,
+          "file": "t/x.test.js",
+          "name": "also passes",
+          "observations": 1,
+          "passes": 1,
+          "presentInLastRun": true,
+          "runsSeen": 1,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "",
+          "wilsonHigh": 0.793456709,
+          "wilsonLow": 0.0
+        },
+        {
+          "blockedBy": [
+            "bucket is stable, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "stable",
+          "coverage": 1.0,
+          "distinctErrors": 0,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.0,
+          "failures": 0,
+          "file": "t/x.test.js",
+          "name": "passes",
+          "observations": 1,
+          "passes": 1,
+          "presentInLastRun": true,
+          "runsSeen": 1,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "",
+          "wilsonHigh": 0.793456709,
+          "wilsonLow": 0.0
+        }
+      ],
+      "renameCandidates": [],
+      "runStats": [
+        {
+          "failRate": 0.5,
+          "failed": 2,
+          "n": 4,
+          "passed": 2,
+          "runId": "1"
+        }
+      ],
+      "runs": {
+        "ids": [
+          "1"
+        ],
+        "total": 1,
+        "usable": 1,
+        "usableIds": [
+          "1"
+        ]
+      },
+      "summaryLine": "flakerank: 0 flaky, 0 broken, 0 eligible for quarantine, 1/1 runs used",
+      "suspectRuns": [],
+      "unreliable": false,
+      "unreliableReason": ""
+    },
+    "unreliable": {
+      "markdown": "# Flake ranking\n\n2 of 4 runs were used (5 distinct tests seen).\n\n> **Unreliable.** 2 of 4 runs look like infrastructure failures; too much of the history would have to be discarded to rank anything\n\nNo test both passed and failed across the usable runs, so nothing is ranked as flaky.\n\n## Runs excluded as infrastructure failures\n\n- run `2`: 5 of 5 tests failed (100.0%), against a median of 0.0% across the other 3 runs\n- run `3`: 5 of 5 tests failed (100.0%), against a median of 0.0% across the other 3 runs\n",
+      "moduleErrorRuns": [],
+      "ranking": [
+        {
+          "blockedBy": [
+            "history is unreliable",
+            "bucket is stable, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "stable",
+          "coverage": 1.0,
+          "distinctErrors": 0,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.0,
+          "failures": 0,
+          "file": "t/x.test.js",
+          "name": "alpha",
+          "observations": 2,
+          "passes": 2,
+          "presentInLastRun": true,
+          "runsSeen": 2,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "",
+          "wilsonHigh": 0.657628047,
+          "wilsonLow": 0.0
+        },
+        {
+          "blockedBy": [
+            "history is unreliable",
+            "bucket is stable, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "stable",
+          "coverage": 1.0,
+          "distinctErrors": 0,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.0,
+          "failures": 0,
+          "file": "t/x.test.js",
+          "name": "bravo",
+          "observations": 2,
+          "passes": 2,
+          "presentInLastRun": true,
+          "runsSeen": 2,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "",
+          "wilsonHigh": 0.657628047,
+          "wilsonLow": 0.0
+        },
+        {
+          "blockedBy": [
+            "history is unreliable",
+            "bucket is stable, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "stable",
+          "coverage": 1.0,
+          "distinctErrors": 0,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.0,
+          "failures": 0,
+          "file": "t/x.test.js",
+          "name": "charlie",
+          "observations": 2,
+          "passes": 2,
+          "presentInLastRun": true,
+          "runsSeen": 2,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "",
+          "wilsonHigh": 0.657628047,
+          "wilsonLow": 0.0
+        },
+        {
+          "blockedBy": [
+            "history is unreliable",
+            "bucket is stable, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "stable",
+          "coverage": 1.0,
+          "distinctErrors": 0,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.0,
+          "failures": 0,
+          "file": "t/x.test.js",
+          "name": "delta",
+          "observations": 2,
+          "passes": 2,
+          "presentInLastRun": true,
+          "runsSeen": 2,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "",
+          "wilsonHigh": 0.657628047,
+          "wilsonLow": 0.0
+        },
+        {
+          "blockedBy": [
+            "history is unreliable",
+            "bucket is stable, not flaky",
+            "score 0.0000 is below the threshold 0.2"
+          ],
+          "bucket": "stable",
+          "coverage": 1.0,
+          "distinctErrors": 0,
+          "duplicated": false,
+          "eligible": false,
+          "failureRate": 0.0,
+          "failures": 0,
+          "file": "t/x.test.js",
+          "name": "echo",
+          "observations": 2,
+          "passes": 2,
+          "presentInLastRun": true,
+          "runsSeen": 2,
+          "score": 0.0,
+          "skips": 0,
+          "topError": "",
+          "wilsonHigh": 0.657628047,
+          "wilsonLow": 0.0
+        }
+      ],
+      "renameCandidates": [],
+      "runStats": [
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 5,
+          "passed": 5,
+          "runId": "1"
+        },
+        {
+          "failRate": 1.0,
+          "failed": 5,
+          "n": 5,
+          "passed": 0,
+          "runId": "2"
+        },
+        {
+          "failRate": 1.0,
+          "failed": 5,
+          "n": 5,
+          "passed": 0,
+          "runId": "3"
+        },
+        {
+          "failRate": 0.0,
+          "failed": 0,
+          "n": 5,
+          "passed": 5,
+          "runId": "4"
+        }
+      ],
+      "runs": {
+        "ids": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "total": 4,
+        "usable": 2,
+        "usableIds": [
+          "1",
+          "4"
+        ]
+      },
+      "summaryLine": "flakerank: 0 flaky, 0 broken, 0 eligible for quarantine, 2/4 runs used",
+      "suspectRuns": [
+        {
+          "reasons": [
+            "5 of 5 tests failed (100.0%), against a median of 0.0% across the other 3 runs"
+          ],
+          "runId": "2"
+        },
+        {
+          "reasons": [
+            "5 of 5 tests failed (100.0%), against a median of 0.0% across the other 3 runs"
+          ],
+          "runId": "3"
+        }
+      ],
+      "unreliable": true,
+      "unreliableReason": "2 of 4 runs look like infrastructure failures; too much of the history would have to be discarded to rank anything"
+    }
+  }
+}

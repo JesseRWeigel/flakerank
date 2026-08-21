@@ -1,0 +1,135 @@
+{
+  "schema": "flakerank/history@1",
+  "note": "In run 3 a test file failed to load. Its tests produced no result, which is not a pass.",
+  "runs": [
+    {
+      "schema": "flakerank/run@1",
+      "runId": "1",
+      "status": "passed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/a.test.js",
+          "name": "alpha",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/a.test.js",
+          "name": "bravo",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/b.test.js",
+          "name": "charlie",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/b.test.js",
+          "name": "delta",
+          "status": "passed",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "schema": "flakerank/run@1",
+      "runId": "2",
+      "status": "failed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/a.test.js",
+          "name": "alpha",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/a.test.js",
+          "name": "bravo",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/b.test.js",
+          "name": "charlie",
+          "status": "failed",
+          "error": "connection reset by peer"
+        },
+        {
+          "file": "t/b.test.js",
+          "name": "delta",
+          "status": "passed",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "schema": "flakerank/run@1",
+      "runId": "3",
+      "status": "passed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [
+        {
+          "file": "t/b.test.js",
+          "message": "SyntaxError: Unexpected token '}'"
+        }
+      ],
+      "tests": [
+        {
+          "file": "t/a.test.js",
+          "name": "alpha",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/a.test.js",
+          "name": "bravo",
+          "status": "passed",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "schema": "flakerank/run@1",
+      "runId": "4",
+      "status": "passed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/a.test.js",
+          "name": "alpha",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/a.test.js",
+          "name": "bravo",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/b.test.js",
+          "name": "charlie",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/b.test.js",
+          "name": "delta",
+          "status": "passed",
+          "error": ""
+        }
+      ]
+    }
+  ]
+}

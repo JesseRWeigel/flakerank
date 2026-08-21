@@ -1,0 +1,99 @@
+name: flake scan
+
+# Rerun the same suite N times against the same commit, rank what wobbled, and open the
+# quarantine patch as a pull request. Nothing here depends on when the job ran or which
+# runner picked it up: every run tests the same tree, so a test that disagrees with
+# itself is disagreeing about nothing.
+
+on:
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: how many times to run the suite
+        default: "10"
+  schedule:
+    - cron: "0 3 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  run-suite:
+    name: run ${{ matrix.run }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        run: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm ci
+
+      # The reporter writes .flake-runs/run-<id>.json. Exit code is ignored on purpose:
+      # a red suite is the input to this job, not a reason to stop.
+      - name: run the suite
+        env:
+          FLAKERANK_RUN: ${{ matrix.run }}
+          FLAKERANK_COMMIT: ${{ github.sha }}
+        run: npx vitest run || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flake-run-${{ matrix.run }}
+          path: .flake-runs/
+
+  rank:
+    needs: run-suite
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: flake-run-*
+          merge-multiple: true
+          path: .flake-runs
+
+      - name: rank
+        run: |
+          node bin/flakerank.mjs rank \
+            --in .flake-runs \
+            --out-json flaky.json \
+            --out-md flaky.md
+
+      - name: build the quarantine patch
+        run: |
+          node bin/flakerank.mjs quarantine \
+            --in .flake-runs \
+            --root . \
+            --out quarantine.patch
+
+      - name: put the table in the job summary
+        run: cat flaky.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flake-ranking
+          path: |
+            flaky.json
+            flaky.md
+            quarantine.patch
+
+      # Open the patch as a pull request rather than committing it. A quarantined test
+      # is a decision about what the team stops checking, and that belongs in review.
+      - name: open a quarantine pull request
+        if: ${{ hashFiles('quarantine.patch') != '' }}
+        run: |
+          git apply quarantine.patch
+          git checkout -b flake-quarantine-${{ github.run_id }}
+          git commit -am "quarantine flaky tests found over 10 runs of ${{ github.sha }}"
+          git push origin HEAD
+          gh pr create --fill --body-file flaky.md
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

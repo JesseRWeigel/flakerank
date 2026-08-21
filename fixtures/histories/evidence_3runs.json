@@ -1,0 +1,72 @@
+{
+  "schema": "flakerank/history@1",
+  "note": "One failure in three runs. A 33% failure rate with almost nothing behind it.",
+  "runs": [
+    {
+      "schema": "flakerank/run@1",
+      "runId": "1",
+      "status": "passed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/a.test.js",
+          "name": "one in three",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/a.test.js",
+          "name": "steady",
+          "status": "passed",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "schema": "flakerank/run@1",
+      "runId": "2",
+      "status": "failed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/a.test.js",
+          "name": "one in three",
+          "status": "failed",
+          "error": "connection reset by peer"
+        },
+        {
+          "file": "t/a.test.js",
+          "name": "steady",
+          "status": "passed",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "schema": "flakerank/run@1",
+      "runId": "3",
+      "status": "passed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/a.test.js",
+          "name": "one in three",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/a.test.js",
+          "name": "steady",
+          "status": "passed",
+          "error": ""
+        }
+      ]
+    }
+  ]
+}

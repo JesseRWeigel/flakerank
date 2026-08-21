@@ -1,0 +1,174 @@
+{
+  "schema": "flakerank/history@1",
+  "note": "Two tests in one file share a full name. Flaky enough to quarantine, and there is no way to know which of the two a patch would silence.",
+  "runs": [
+    {
+      "schema": "flakerank/run@1",
+      "runId": "1",
+      "status": "failed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/x.test.js",
+          "name": "same name",
+          "status": "failed",
+          "error": "connection reset by peer"
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "same name",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "unique",
+          "status": "passed",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "schema": "flakerank/run@1",
+      "runId": "2",
+      "status": "failed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/x.test.js",
+          "name": "same name",
+          "status": "failed",
+          "error": "connection reset by peer"
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "same name",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "unique",
+          "status": "passed",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "schema": "flakerank/run@1",
+      "runId": "3",
+      "status": "failed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/x.test.js",
+          "name": "same name",
+          "status": "failed",
+          "error": "connection reset by peer"
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "same name",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "unique",
+          "status": "passed",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "schema": "flakerank/run@1",
+      "runId": "4",
+      "status": "failed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/x.test.js",
+          "name": "same name",
+          "status": "failed",
+          "error": "connection reset by peer"
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "same name",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "unique",
+          "status": "passed",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "schema": "flakerank/run@1",
+      "runId": "5",
+      "status": "passed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/x.test.js",
+          "name": "same name",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "same name",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "unique",
+          "status": "passed",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "schema": "flakerank/run@1",
+      "runId": "6",
+      "status": "passed",
+      "commit": "",
+      "unhandledErrors": 0,
+      "moduleErrors": [],
+      "tests": [
+        {
+          "file": "t/x.test.js",
+          "name": "same name",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "same name",
+          "status": "passed",
+          "error": ""
+        },
+        {
+          "file": "t/x.test.js",
+          "name": "unique",
+          "status": "passed",
+          "error": ""
+        }
+      ]
+    }
+  ]
+}
